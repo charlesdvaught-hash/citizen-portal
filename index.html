@@ -7,7 +7,7 @@
 <title>LOS SANTOS MUNICIPAL CONTINUITY AUTHORITY // CITIZEN PORTAL [FORM DIR-880]</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-base: #090c0f;
@@ -30,6 +30,7 @@
     --active-optic-glow: rgba(16, 185, 129, 0.18);
     --comply-accent: #38bdf8;
     --glitch-green: #4ade80;
+    --console-fg: #9db8a0;
     --resist-accent: #f97316;
     --watch-accent: #eab308;
     --font-mono: 'IBM Plex Mono', monospace;
@@ -167,77 +168,75 @@
   }
 
   /* Floating Burner Phone / DarkChat Intercept Widget (The White Rabbit Guide) */
+  /* Floating breach console — auto-scrolling tty, one text color, no game UI */
   .darkchat-phone {
     position: fixed;
     bottom: 1.25rem;
     right: 1.25rem;
-    width: 350px;
+    width: 430px;
     max-width: calc(100vw - 2.5rem);
-    background: #080b0f;
-    border: 1px solid rgba(74, 222, 128, 0.5);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85), 0 0 22px rgba(74, 222, 128, 0.14);
+    background: #000000;
+    border: 1px solid #22303a;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85);
     z-index: 900;
-    font-family: var(--font-mono);
-    transition: all 0.3s ease;
+    font-family: 'Silkscreen', var(--font-mono);
+    -webkit-font-smoothing: none;
     overflow: hidden;
-  }
-  .darkchat-phone.minimized {
-    width: 250px;
-  }
-  .darkchat-phone.minimized .phone-body {
     display: none;
   }
   .phone-header {
-    background: rgba(74, 222, 128, 0.12);
-    border-bottom: 1px solid rgba(74, 222, 128, 0.3);
-    padding: 0.55rem 0.85rem;
-    font-size: 0.72rem;
+    background: #05080a;
+    border-bottom: 1px solid #1c2a33;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.62rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: var(--console-fg);
+  }
+  #phoneMinBtn {
     cursor: pointer;
-    color: var(--glitch-green);
+    padding: 0 0.3rem;
   }
-  .phone-body {
-    padding: 0.9rem;
-    font-size: 0.76rem;
-    line-height: 1.5;
+  #phoneMinBtn:hover {
+    color: #ffffff;
   }
-  .phone-sender {
-    color: var(--text-muted);
-    font-size: 0.68rem;
-    margin-bottom: 0.3rem;
+  .console-log {
+    height: 250px;
+    overflow-y: auto;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.64rem;
+    line-height: 1.6;
+    color: var(--console-fg);
+    scrollbar-width: thin;
+    scrollbar-color: #1c2a33 #000000;
   }
-  .phone-msg {
-    color: #d1fae5;
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 2px solid var(--glitch-green);
-    padding: 0.55rem 0.65rem;
-    margin-bottom: 0.75rem;
+  .console-log .line {
+    white-space: pre-wrap;
+    word-break: break-word;
   }
-  .phone-progress {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border-hair);
-    padding-top: 0.55rem;
+  .console-log .line.glitch {
+    animation: lineGlitch 0.6s steps(2) both;
   }
-  .rabbit-pips {
-    display: flex;
-    gap: 4px;
+  @keyframes lineGlitch {
+    0%   { transform: translateX(0); text-shadow: none; }
+    30%  { transform: translateX(-2px); text-shadow: -2px 0 #f97316, 2px 0 #38bdf8; }
+    60%  { transform: translateX(2px);  text-shadow: 2px 0 #ef4444, -2px 0 #4ade80; }
+    100% { transform: translateX(0); text-shadow: none; }
   }
-  .rabbit-pip {
-    width: 14px;
-    height: 6px;
-    background: #1e293b;
-    border: 1px solid rgba(255,255,255,0.15);
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    background: var(--console-fg);
+    vertical-align: -0.15em;
+    animation: cursorBlink 0.9s steps(1, end) infinite;
   }
-  .rabbit-pip.lit {
-    background: var(--glitch-green);
-    box-shadow: 0 0 8px var(--glitch-green);
+  @keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
   }
+  .console-log a { color: var(--console-fg); text-decoration: underline; }
 
   /* Top Protocol Telemetry Bar */
   .telemetry-bar {
@@ -1051,24 +1050,11 @@
 
 <!-- FLOATING BURNER PHONE / DARKCHAT INTERCEPT WIDGET ("WHITE RABBIT" GUIDE) -->
 <aside class="darkchat-phone" id="rabbitPhone" aria-live="polite">
-  <div class="phone-header" onclick="togglePhoneMinimize()">
-    <span id="phoneTitle">● INCOMING SIGNAL // UNLISTED_0x16</span>
-    <span id="phoneMinBtn">[_]</span>
+  <div class="phone-header">
+    <span id="phoneTitle">SECURE_TTY // unlisted_0x16</span>
+    <span id="phoneMinBtn" onclick="closePhone()">[x]</span>
   </div>
-  <div class="phone-body">
-    <div class="phone-sender" id="phoneSender">SOURCE: CURB TRANSPONDER (40m AWAY) · ENGINE RUNNING</div>
-    <div class="phone-msg" id="phoneMsg">
-      "Keep your head down and don't look at the ceiling lens. Everything on this portal is Directorate propaganda — but <strong>three marks on it don't belong</strong>. A wrong letter. A mark that shouldn't be there. A smudge in the glass. Tap <strong>what the Directorate didn't write</strong> and I'll patch you into our real frequency."
-    </div>
-    <div class="phone-progress">
-      <span id="rabbitCounterText">SIGNAL TRACES: 0 / 3</span>
-      <div class="rabbit-pips">
-        <div class="rabbit-pip" id="pip-1"></div>
-        <div class="rabbit-pip" id="pip-2"></div>
-        <div class="rabbit-pip" id="pip-3"></div>
-      </div>
-    </div>
-  </div>
+  <div class="console-log" id="consoleLog"></div>
 </aside>
 
 <!-- CONNECTION / DISCORD INVITE MODAL -->
@@ -1692,20 +1678,168 @@
 
   // --- WHITE RABBIT / ANOMALY PROGRESSION ENGINE ---
   const discoveredAnomalies = new Set();
-  const rabbitMessages = [
-    {
-      sender: 'SOURCE: SIXTEEN // VESPUCCI CURB',
-      msg: '"Good eye. You peeled back the first layer. See how they trap you with \'finished goods\'? Tap <strong>2 more green glitches</strong> on this page—check the Vocations list or the Sector Map."'
-    },
-    {
-      sender: 'SOURCE: ROOK // STOLEN INTERCEPTOR',
-      msg: '"Two traces down. Remember: the lenses only know what they see. Hit <strong>one more green glitch</strong> and I\'ll unlock our encrypted recruitment channel at the bottom of your screen."'
-    },
-    {
-      sender: 'SOURCE: DARKCHAT // FREQUENCY UNLOCKED',
-      msg: '"You\'re in. I\'ve unlocked <strong>Section 07</strong> at the bottom of the portal. Read fast before the Kite drone passes overhead—or tap below to step onto the curb right now."'
-    }
+  // --- BREACH CONSOLE ENGINE ---
+  // One script per stage: [0] plays on load, [1..3] play as anomalies are
+  // found. Same shape, different exploit — the fiction is a live intrusion,
+  // not a notification.
+  const breachScripts = [
+    [
+      '[SYS_INIT] Establishing encrypted tunnel via proxy 192.168.0.254:8080... OK',
+      '[AUTH] Bypassing RSA-4096 handshake protocol...',
+      '> Injecting payload: 0x004F8A9C -> MEM_ALLOC_SUCCESS',
+      '> Escalating privileges: ROOT_ACCESS_REQUESTED',
+      '[WARN] Firewall intrusion detection triggered (Node 7). Spoofing MAC address...',
+      '> MAC spoofed: 00:1B:44:11:3A:B7',
+      '[DECRYPT] Brute-forcing ********** **************** ***************** ******************* ************* ******************* **************** ******',
+      '[INIT] Booting kernel override v4.19.0-sec...',
+      '[NET] Routing through 14 darknet relays... [LOCKED]',
+      'Scanning ports: 21, 22, 80, 443, 8080... VULNERABILITY FOUND (Port 22)',
+      'Uploading exploit packet [0x7FFE89A0]...',
+      'Bypassing biometric & 2FA token verification...',
+      '01001000 01000001 01000011 01001011 01000101 01000100',
+      'Decrypting mainframe database: 24%... 68%... 99%...',
+      'Dumping credentials -> root:$6$rounds=5000$saltsalt$hash9918273',
+      'ALERT: TRACE DETECTED! REROUTING SIGNAL...',
+      'Purging trace logs... [CLEAN]',
+      '=== SYSTEM OVERRIDE COMPLETE: ACCESS GRANTED ===',
+      'Hey.',
+      'Hey you. Can you see this?',
+      'If so.. I left something for people like you. Keep an eye out, its.. in plain sight.',
+      '[||||||||||||||||||||] 100% - Download complete (4.82 GB)',
+      '> Wiping system event logs (/var/log/auth.log)...',
+      '[||||||||||||||||||||] 100% Deleted',
+      '[STATUS] ACCESS RESTORED. CONNECTION TERMINATED.'
+    ],
+    [
+      '[TRACE] Uplink re-opened via relay 10.44.2.9:443... OK',
+      '[AUTH] Session token replay (stale cookie accepted)...',
+      '> Injecting payload: 0x00B31D77 -> HEAP_SPRAY_SUCCESS',
+      '> Privilege check: SERVICE_ACCOUNT -> GRANTED',
+      '[WARN] IDS heuristic match (rule 0x41F2). Repacking stub...',
+      '> stub repacked: signature rotated',
+      '[DECRYPT] Rotating cipher: ****** ************ ******* *******',
+      '[NET] Pivoting through 9 compromised relays... [LOCKED]',
+      'Scanning ports: 25, 110, 143, 587... VULNERABILITY FOUND (Port 587)',
+      'Uploading exploit packet [0x6D4C0F1E]...',
+      '01110101 01110000 01101100 01101001 01101110 01101011',
+      'Decrypting camera registry: 31%... 74%... 99%...',
+      'ALERT: DAEMON WATCHDOG WOKE. FREEZING SOCKET...',
+      '> watchdog starved. socket resumed.',
+      '=== CHANNEL HELD: LISTENING ===',
+      'You found one.',
+      'Most people scroll past the smudge and see a smudge. You stopped.',
+      'Two more marks on this portal do not belong. Same trick - different hiding.',
+      '[||||||||||||||||||] 100% - Packet sync (1.2 GB)',
+      '[STATUS] CONNECTION HELD. LISTENING.'
+    ],
+    [
+      '[TRACE] Dead-drop channel re-keyed via proxy 172.31.0.8:8443... OK',
+      '[AUTH] Forging certificate chain (CN=municipal-health.ls)...',
+      '> Injecting payload: 0x009EC211 -> STACK_PIVOT_SUCCESS',
+      '> Token ring escalated: DISPATCH_CONSOLE',
+      '[WARN] Anomaly daemon flagged entropy (Node 3). Flattening timing...',
+      '> jitter flattened: 0.4ms drift',
+      '[DECRYPT] Birthday-collision attack: ********* ******* ********',
+      '[NET] Riding 11 hijacked CCTV backhauls... [LOCKED]',
+      'Scanning ports: 53, 123, 161, 3389... VULNERABILITY FOUND (Port 161)',
+      'Uploading exploit packet [0x55A2D8C3]...',
+      '01100011 01101111 01101110 01110100 01101001 01101110 01110101 01100101',
+      'Decrypting roster shard: 12%... 58%... 96%...',
+      'ALERT: KITE PATROL BURST ON THIS SECTOR! DUMPING PREAMBLE...',
+      '> preamble dumped. channel clean.',
+      '=== SECOND HANDSHAKE ACCEPTED ===',
+      'Two. You are reading it right - this whole portal is a form they want you to fill out.',
+      'One mark left. After that I open what they sealed.',
+      '[|||||||||||||||||||||] 100% - Shard pull (2.7 GB)',
+      '[STATUS] CONNECTION HELD. LISTENING.'
+    ],
+    [
+      '[TRACE] Final re-key through onion-v6 hidden service... OK',
+      '[AUTH] Bypassing post-quantum handshake (lattice downgrade)...',
+      '> Injecting payload: 0x00F4AA19 -> KERNEL_MODULE_LOAD',
+      '> Root mantle assumed: PROCESS_ALL_ACCESS',
+      '[WARN] Integrity scan scheduled in 90s. Racing the clock...',
+      '> clock beaten: 71s to spare',
+      '[DECRYPT] Full keyspace sweep: *** *** *** *** *** ***',
+      '[NET] Every relay lit. The whole curb is listening.',
+      'Scanning ports: 5060, 8443, 9001, 31337... VULNERABILITY FOUND (Port 31337)',
+      'Uploading exploit packet [0x1F3A9B77]...',
+      '01101111 01110000 01100101 01101110',
+      'Decrypting sealed archive: 4%... 47%... 100%',
+      'Dumping archive -> /tmp/sec07_manifest.tar [VERIFIED]',
+      'ALERT: FULL TRACEROUTE INITIATED. BURNING RELAYS BEHIND US...',
+      '> 14 relays scorched. No path home for them.',
+      '=== VAULT OPEN: SECTION 07 DECRYPTED ===',
+      'Three. You read the city the way it reads you.',
+      'Section 07 is open at the bottom of the portal. Read fast - this window burns with the rest of them.',
+      '[||||||||||||||||||||||] 100% - Exfil complete (4.8 GB)',
+      '[STATUS] BURN COMPLETE. CHANNEL DEAD. YOU KNOW WHERE TO LOOK.'
+    ]
   ];
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let phoneTimer = null;
+  let typeToken = 0;
+
+  function snapScroll(el) {
+    // autoscroll only while the user is already at the bottom
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 48) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }
+
+  async function playScript(idx) {
+    const token = ++typeToken;
+    const phone = document.getElementById('rabbitPhone');
+    const el = document.getElementById('consoleLog');
+    phone.style.display = 'block';
+    if (phoneTimer) { clearTimeout(phoneTimer); phoneTimer = null; }
+    el.innerHTML = '';
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    for (const raw of breachScripts[idx]) {
+      if (token !== typeToken) return;
+      const div = document.createElement('div');
+      div.className = 'line';
+      const text = document.createTextNode('');
+      div.appendChild(text);
+      div.appendChild(cursor);
+      el.appendChild(div);
+      const speed = raw.length > 60 ? 4 : 9;
+      for (let i = 0; i < raw.length; i++) {
+        if (token !== typeToken) return;
+        if (Math.random() < 0.04) {
+          // key-slip: flash a wrong character before typing the real one
+          text.textContent = raw.slice(0, i) + String.fromCharCode(33 + Math.random() * 94 | 0);
+          snapScroll(el);
+          await sleep(35);
+        }
+        text.textContent = raw.slice(0, i + 1);
+        snapScroll(el);
+        await sleep(speed);
+      }
+      if (Math.random() < 0.07) {
+        div.classList.add('glitch');
+        setTimeout(() => div.classList.remove('glitch'), 500 + Math.random() * 300);
+      }
+      await sleep(90 + Math.random() * 140);
+    }
+    if (idx === 3) {
+      const link = document.createElement('div');
+      link.className = 'line';
+      link.innerHTML = '<a href="#classifiedArchive">&gt; open sec_07 manifest</a>';
+      el.appendChild(link);
+      snapScroll(el);
+    }
+    // window burns after 3 minutes
+    phoneTimer = setTimeout(() => { phone.style.display = 'none'; }, 180000);
+  }
+
+  function closePhone() {
+    const phone = document.getElementById('rabbitPhone');
+    phone.style.display = 'none';
+    if (phoneTimer) { clearTimeout(phoneTimer); phoneTimer = null; }
+  }
 
   function triggerAnomaly(id, el) {
     const covertBox = document.getElementById('covert-' + id);
@@ -1719,17 +1853,7 @@
     if (!discoveredAnomalies.has(id)) {
       discoveredAnomalies.add(id);
       const count = Math.min(discoveredAnomalies.size, 3);
-      for (let i = 1; i <= count; i++) {
-        const pip = document.getElementById('pip-' + i);
-        if (pip) pip.classList.add('lit');
-      }
-      document.getElementById('rabbitCounterText').textContent = `SIGNAL TRACES: ${count} / 3`;
-      const msgObj = rabbitMessages[count - 1];
-      if (msgObj) {
-        document.getElementById('phoneSender').textContent = msgObj.sender;
-        document.getElementById('phoneMsg').innerHTML = msgObj.msg;
-      }
-      document.getElementById('rabbitPhone').classList.remove('minimized');
+      playScript(count);
       if (count >= 3) {
         unlockClassifiedArchive();
       }
@@ -1741,15 +1865,7 @@
     const navLink = document.getElementById('navClassifiedLink');
     archive.classList.add('unlocked');
     navLink.classList.add('visible');
-    document.getElementById('phoneTitle').textContent = '🔓 SIGNAL BREACH // CURB CHANNEL OPEN';
-    document.getElementById('phoneMsg').innerHTML +=
-      '<br><br><a href="#classifiedArchive" style="color:var(--resist-accent); font-weight:700; text-decoration:underline;">▸ JUMP TO DECRYPTED RECRUITMENT BRIEF</a>';
-  }
-
-  function togglePhoneMinimize() {
-    const phone = document.getElementById('rabbitPhone');
-    phone.classList.toggle('minimized');
-    document.getElementById('phoneMinBtn').textContent = phone.classList.contains('minimized') ? '[+]' : '[_]';
+    document.getElementById('phoneTitle').textContent = 'VAULT_OPEN // sec_07';
   }
 
   // The hero anomaly is a single punctuation mark: almost always a normal
@@ -2136,6 +2252,7 @@
     renderOnboarding(0);
     populateCareers();
     runRoeSim();
+    playScript(0);
   });
 </script>
 </body>
