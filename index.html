@@ -85,32 +85,42 @@
     position: relative;
     display: inline-block;
     cursor: pointer;
+    color: inherit;
+    font: inherit;
+    animation: microGlitch 13s infinite;
+  }
+  /* near-background smudge — a hair above --bg-panel, faintly pulses */
+  .rabbit-glitch.ghost {
+    color: #182028;
+    animation: ghostPulse 17s infinite;
+  }
+  /* dim static block — the fiction calls it a flicker, so it's faintly visible */
+  .rabbit-glitch.dim {
+    color: rgba(74, 222, 128, 0.28);
     font-family: var(--font-mono);
-    color: var(--glitch-green);
-    background: rgba(74, 222, 128, 0.08);
-    border-bottom: 1px dashed rgba(74, 222, 128, 0.65);
-    padding: 0 0.3rem;
-    border-radius: 2px;
-    transition: all 0.2s ease;
-    animation: subtleJitter 4.5s infinite;
+    animation: ghostPulse 9s infinite;
   }
   .rabbit-glitch:hover {
-    background: rgba(74, 222, 128, 0.22);
-    color: #ffffff;
-    box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
-    text-shadow: -1px 0 #ef4444, 1px 0 #38bdf8;
+    text-shadow: 0 0 6px rgba(74, 222, 128, 0.30);
   }
   .rabbit-glitch.decrypted {
     color: var(--resist-accent);
     background: rgba(249, 115, 22, 0.14);
     border-bottom: 1px solid var(--resist-accent);
     animation: none;
+    text-shadow: 0 0 8px rgba(249, 115, 22, 0.55);
   }
-  @keyframes subtleJitter {
-    0%, 92%, 100% { transform: translate(0, 0); opacity: 1; }
-    93% { transform: translate(-2px, 1px); text-shadow: -2px 0 #f97316, 2px 0 #4ade80; opacity: 0.85; }
-    95% { transform: translate(2px, -1px); text-shadow: 2px 0 #ef4444, -2px 0 #38bdf8; opacity: 1; }
-    97% { transform: translate(-1px, 0); opacity: 0.9; }
+  /* brief twitch ~1.5% of a 13s cycle — miss it and you wait */
+  @keyframes microGlitch {
+    0%, 96.5%, 100% { transform: none; opacity: 1; text-shadow: none; }
+    97%   { transform: translate(-1px, 1px); text-shadow: -1px 0 #f97316, 1px 0 #4ade80; }
+    98%   { transform: translate(1px, -1px); text-shadow: 1px 0 #ef4444, -1px 0 #38bdf8; opacity: 0.8; }
+    99%   { transform: none; opacity: 0.9; text-shadow: none; }
+  }
+  @keyframes ghostPulse {
+    0%, 88%, 100% { opacity: 1; }
+    92% { opacity: 0.45; }
+    96% { opacity: 0.8; }
   }
 
   /* Covert / Uncovered Content Containers (Hidden until anomaly clicked) */
@@ -1048,7 +1058,7 @@
   <div class="phone-body">
     <div class="phone-sender" id="phoneSender">SOURCE: CURB TRANSPONDER (40m AWAY) · ENGINE RUNNING</div>
     <div class="phone-msg" id="phoneMsg">
-      "Keep your head down and don't look at the ceiling lens. Everything on this portal is Directorate propaganda. Tap <strong>3 glitching green anomalies</strong> buried in their forms and I'll patch you into our real frequency."
+      "Keep your head down and don't look at the ceiling lens. Everything on this portal is Directorate propaganda — but <strong>three marks on it don't belong</strong>. A wrong letter. A mark that shouldn't be there. A smudge in the glass. Tap <strong>what the Directorate didn't write</strong> and I'll patch you into our real frequency."
     </div>
     <div class="phone-progress">
       <span id="rabbitCounterText">SIGNAL TRACES: 0 / 3</span>
@@ -1142,8 +1152,7 @@
       </div>
       <h1 class="hero-title">We didn’t end the city.<br>We administered it.</h1>
       <p class="hero-lead">
-        When emergency systems were granted provisional authority during the crisis, <strong>the Directorate</strong> established permanent operational peace. We are not an occupation or an enemy. We are <strong>a procedure with a peacekeeping force</strong>. Regulated districts enjoy stocked clinics, ration lines, steady paychecks, and uninterrupted power. The Directorate does not wish you harm.
-        <span class="rabbit-glitch" id="glitch-hero" onclick="triggerAnomaly('hero', this)" title="[SIGNAL ANOMALY DETECTED — CLICK TO INSPECT]">It wants you filed. [ERR: DO_NOT_REGISTER // CLICK_ME]</span>
+        When emergency systems were granted provisional authority during the crisis, <strong>the Directorate</strong> established permanent operational peace. We are not an occupation or an enemy. We are <strong>a procedure with a peacekeeping force</strong>. Regulated districts enjoy stocked clinics, ration lines, steady paychecks, and uninterrupted power. The Directorate does not wish you harm<span class="rabbit-glitch" id="glitch-hero" onclick="triggerAnomaly('hero', this)">.</span>
       </p>
 
       <div class="hero-cta-row">
@@ -1244,7 +1253,7 @@
       <div class="timeline-node" onclick="selectTimeline(5, this)">
         <div class="timeline-year">PRESENT <span class="timeline-tag" style="color:var(--active-optic)">CONTINUITY</span></div>
         <h4>Permanent Administration</h4>
-        <p>The provisional clock never expired. The Directorate administers the city—while quietly indexing <span class="rabbit-glitch" onclick="event.stopPropagation(); triggerAnomaly('IAA', this)">[REDACTED: THE_IAA_VAULT]</span>.</p>
+        <p>The provisional clock never expired. The Directorate administers the city—while quietly indexing <span class="rabbit-glitch" onclick="event.stopPropagation(); triggerAnomaly('IAA', this)">е</span>verything.</p>
       </div>
     </div>
     <div class="covert-layer" id="covert-IAA">
@@ -1322,8 +1331,7 @@
         <h2 class="section-title">Eight Stamped Civic Vocations</h2>
       </div>
       <p class="section-desc">
-        Step out of processing with a real contract already on your manifest. Complete three shifts to lock in a steady retainer salary.
-        <span class="rabbit-glitch" onclick="triggerAnomaly('careers', this)">[ERR: 5_UNLISTED_CELL_ROLES // DECRYPT]</span>
+        Step out of processing with a real contract already on your manifest. Complete three shifts to lock in a steady retainer salary.<span class="rabbit-glitch ghost" style="animation-delay:4s" onclick="triggerAnomaly('careers', this)">⣿</span>
       </p>
     </div>
     <!-- OFFICIAL 8 COMPLY JOBS (ALWAYS VISIBLE) -->
@@ -1450,8 +1458,7 @@
         <h2 class="section-title">What the Lenses See—And What They Miss</h2>
       </div>
       <p class="section-desc">
-        Test how the city reacts to an incident across different sectors, disguises, and lighting conditions.
-        <span class="rabbit-glitch" onclick="triggerAnomaly('roe', this)">[LEAK: HOW_TO_BE_A_GHOST // CLICK]</span>
+        Test how the city reacts to an incident across different sectors, disguises, and lighting conditions<span class="rabbit-glitch" style="animation-delay:7s" onclick="triggerAnomaly('roe', this)">,</span>.
       </p>
     </div>
     <div class="roe-sim-grid">
@@ -1745,20 +1752,18 @@
     document.getElementById('phoneMinBtn').textContent = phone.classList.contains('minimized') ? '[+]' : '[_]';
   }
 
-  const heroWhispers = [
-    'It wants you filed. [ERR: DO_NOT_REGISTER // CLICK_ME]',
-    'It wants you filed. [WAKE UP CITIZEN // TAP THE GLITCH]',
-    'It wants you filed. [ENGINE RUNNING 40m DOWN THE CURB]',
-    'It wants you filed. [NO WITNESS, NO WARRANT]'
-  ];
+  // The hero anomaly is a single punctuation mark: almost always a normal
+  // period, but one tick in a long cycle it renders the WRONG glyph.
+  // Miss the tick, wait ~34s for it to come around again.
+  const heroGlyphs = ['.', '.', '.', '.', '.', '.', '.', '․', '.', '.', '.', '.', '⁚'];
   let whisperIdx = 0;
   setInterval(() => {
     const heroGlitch = document.getElementById('glitch-hero');
     if (heroGlitch && !heroGlitch.classList.contains('decrypted')) {
-      whisperIdx = (whisperIdx + 1) % heroWhispers.length;
-      heroGlitch.textContent = heroWhispers[whisperIdx];
+      whisperIdx = (whisperIdx + 1) % heroGlyphs.length;
+      heroGlitch.textContent = heroGlyphs[whisperIdx];
     }
-  }, 3800);
+  }, 2600);
 
   // --- ONE LANGUAGE OF LIGHT PROTOCOL ---
   function setLight(color, label) {
@@ -1860,7 +1865,7 @@
     if (stageIdx === 0) {
       locEl.textContent = 'FORM DIR-880A // QUESTION 01 OF 03: INFRASTRUCTURE ANOMALY';
       txtEl.innerHTML =
-        'While walking to your morning shift, you notice a neighborhood streetlight relay cabinet standing ajar with a non-standard wire spliced into its optical feed: <span class="rabbit-glitch" onclick="unlockSimClue(this)">[ANOMALY: POCKET_THE_SPLICE_WIRE]</span>. What is your procedure?';
+        'While walking to your morning shift, you notice a neighborhood streetlight relay cabinet standing ajar with a non-standard wire spliced into its optical feed<span class="rabbit-glitch" style="animation-delay:2s" onclick="unlockSimClue(this)">⁚</span> What is your procedure?';
       const btn1 = document.createElement('button');
       btn1.className = 'choice-btn';
       btn1.innerHTML = '<span>A. Flag the cabinet for an approved Grid Electrician and continue to work.</span><span>▸</span>';
@@ -1874,7 +1879,7 @@
     } else if (stageIdx === 1) {
       locEl.textContent = 'FORM DIR-880A // QUESTION 02 OF 03: UNCLAIMED CARGO';
       txtEl.innerHTML =
-        'Your transport manifest includes Container 77-B—a sealed crate with no sender signature and a faint hum coming from inside. A dockhand whispers that someone in Vespucci will pay cash for what’s inside: <span class="rabbit-glitch" onclick="unlockSimClue(this)">[SIGNAL: COPY_CURB_FREQUENCY]</span>.';
+        'Your transport manifest includes Container 77-B—a sealed crate with no sender signature and a faint hum coming from inside. A dockhand whispers that someone in Vespucci will pay cash for what’s inside<span class="rabbit-glitch ghost" style="animation-delay:11s" onclick="unlockSimClue(this)">⣿</span>.';
       const btn1 = document.createElement('button');
       btn1.className = 'choice-btn';
       btn1.innerHTML = '<span>A. Deliver Container 77-B unopened to the Pillbox Hill loading bay as stamped.</span><span>▸</span>';
@@ -1891,7 +1896,7 @@
         'Your intake evaluation is nearly complete. Confirm your commitment to Municipal Continuity to receive your vocational placement. ' +
         (foundCovertChip
           ? '<span style="color:var(--glitch-green)">Because you pocketed the anomalous signal trace, an unlisted override option is blinking on your screen.</span>'
-          : 'Or inspect the terminal casing where a green static flicker reads <span class="rabbit-glitch" onclick="unlockSimClue(this); renderOnboarding(2);">[ERR: OVERRIDE_INTAKE_TERMINAL]</span>.');
+          : 'Or inspect the terminal casing where a green static flicker reads <span class="rabbit-glitch dim" onclick="unlockSimClue(this); renderOnboarding(2);">▓</span>.');
       const btnComply = document.createElement('button');
       btnComply.className = 'choice-btn';
       btnComply.innerHTML = '<span>1. [SUBMIT FORM DIR-880A] Accept Stamped Civic Placement & Retainer Track</span><span>▸</span>';
@@ -1975,7 +1980,7 @@
       const card = document.createElement('div');
       card.className = 'job-card';
       const glitchHtml = item.hasGlitch
-        ? `<div style="margin-top:0.45rem;"><span class="rabbit-glitch" onclick="triggerAnomaly('careers', this)">[PRY OPEN MANIFEST 77-B // 5 UNDERGROUND ROLES]</span></div>`
+        ? `<div style="margin-top:0.45rem;"><span class="rabbit-glitch ghost" style="animation-delay:9s" onclick="triggerAnomaly('careers', this)">⣿</span></div>`
         : '';
       card.innerHTML = `
         <div>
