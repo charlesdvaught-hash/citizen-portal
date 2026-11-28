@@ -1,0 +1,2137 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-light="green" data-breach="0">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOS SANTOS MUNICIPAL CONTINUITY AUTHORITY // CITIZEN PORTAL [FORM DIR-880]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #090c0f;
+    --bg-panel: #0f1419;
+    --bg-panel-alt: #141b22;
+    --bg-elevated: #1a232c;
+    --text-primary: #e4e9ed;
+    --text-secondary: #92a0ad;
+    --text-muted: #566470;
+    --border-hair: rgba(228, 233, 237, 0.11);
+    --border-strong: rgba(228, 233, 237, 0.25);
+    /* One Language of Light */
+    --light-green: #10b981;
+    --light-amber: #f59e0b;
+    --light-white: #f8fafc;
+    --light-red: #ef4444;
+    --light-dim: #475569;
+    --light-dark: #1e293b;
+    --active-optic: #10b981;
+    --active-optic-glow: rgba(16, 185, 129, 0.18);
+    --comply-accent: #38bdf8;
+    --glitch-green: #4ade80;
+    --resist-accent: #f97316;
+    --watch-accent: #eab308;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+  [data-light="green"] { --active-optic: var(--light-green); --active-optic-glow: rgba(16, 185, 129, 0.18); }
+  [data-light="amber"] { --active-optic: var(--light-amber); --active-optic-glow: rgba(245, 158, 11, 0.20); }
+  [data-light="white"] { --active-optic: var(--light-white); --active-optic-glow: rgba(248, 250, 252, 0.20); }
+  [data-light="red"]   { --active-optic: var(--light-red);   --active-optic-glow: rgba(239, 68, 68, 0.26); }
+  [data-light="dim"]   { --active-optic: var(--light-dim);   --active-optic-glow: rgba(71, 85, 105, 0.12); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-sans); }
+  body {
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 50% 0%, var(--active-optic-glow), transparent 55%),
+      linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.4s ease;
+  }
+  body.blackout-active {
+    --bg-base: #040507;
+    --bg-panel: #07090c;
+    --bg-panel-alt: #0b0e12;
+    --active-optic: #ef4444;
+    --active-optic-glow: rgba(239, 68, 68, 0.08);
+  }
+  body.blackout-active .lit-grid-element {
+    opacity: 0.42;
+    filter: grayscale(70%) contrast(115%);
+  }
+
+  /* Scanlines */
+  .crt-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+    background-size: 100% 4px;
+    opacity: 0.45;
+  }
+
+  /* ==========================================================================
+     WHITE RABBIT / SIGNAL ANOMALY GLITCH SYSTEM
+     ========================================================================== */
+  .rabbit-glitch {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    color: var(--glitch-green);
+    background: rgba(74, 222, 128, 0.08);
+    border-bottom: 1px dashed rgba(74, 222, 128, 0.65);
+    padding: 0 0.3rem;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    animation: subtleJitter 4.5s infinite;
+  }
+  .rabbit-glitch:hover {
+    background: rgba(74, 222, 128, 0.22);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+    text-shadow: -1px 0 #ef4444, 1px 0 #38bdf8;
+  }
+  .rabbit-glitch.decrypted {
+    color: var(--resist-accent);
+    background: rgba(249, 115, 22, 0.14);
+    border-bottom: 1px solid var(--resist-accent);
+    animation: none;
+  }
+  @keyframes subtleJitter {
+    0%, 92%, 100% { transform: translate(0, 0); opacity: 1; }
+    93% { transform: translate(-2px, 1px); text-shadow: -2px 0 #f97316, 2px 0 #4ade80; opacity: 0.85; }
+    95% { transform: translate(2px, -1px); text-shadow: 2px 0 #ef4444, -2px 0 #38bdf8; opacity: 1; }
+    97% { transform: translate(-1px, 0); opacity: 0.9; }
+  }
+
+  /* Covert / Uncovered Content Containers (Hidden until anomaly clicked) */
+  .covert-layer {
+    display: none;
+    margin-top: 1.5rem;
+    background: linear-gradient(180deg, rgba(24, 15, 10, 0.94), rgba(13, 17, 22, 0.98));
+    border: 1px solid rgba(249, 115, 22, 0.55);
+    border-left: 4px solid var(--resist-accent);
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(249, 115, 22, 0.07);
+    animation: terminalReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .covert-layer.revealed {
+    display: block;
+  }
+  @keyframes terminalReveal {
+    0% { opacity: 0; transform: translateY(-8px) scaleY(0.97); filter: hue-rotate(40deg) contrast(200%); }
+    50% { opacity: 0.85; filter: contrast(140%); }
+    100% { opacity: 1; transform: translateY(0) scaleY(1); filter: none; }
+  }
+  .covert-banner {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--resist-accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(249, 115, 22, 0.3);
+    padding-bottom: 0.45rem;
+  }
+
+  /* Deep Classified Master Archive (Hidden until 3 anomalies found) */
+  #classifiedArchive {
+    display: none;
+  }
+  #classifiedArchive.unlocked {
+    display: block;
+    animation: terminalReveal 0.6s ease forwards;
+  }
+
+  /* Floating Burner Phone / DarkChat Intercept Widget (The White Rabbit Guide) */
+  .darkchat-phone {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 350px;
+    max-width: calc(100vw - 2.5rem);
+    background: #080b0f;
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85), 0 0 22px rgba(74, 222, 128, 0.14);
+    z-index: 900;
+    font-family: var(--font-mono);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  .darkchat-phone.minimized {
+    width: 250px;
+  }
+  .darkchat-phone.minimized .phone-body {
+    display: none;
+  }
+  .phone-header {
+    background: rgba(74, 222, 128, 0.12);
+    border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+    padding: 0.55rem 0.85rem;
+    font-size: 0.72rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: var(--glitch-green);
+  }
+  .phone-body {
+    padding: 0.9rem;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+  .phone-sender {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    margin-bottom: 0.3rem;
+  }
+  .phone-msg {
+    color: #d1fae5;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid var(--glitch-green);
+    padding: 0.55rem 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+  .phone-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-hair);
+    padding-top: 0.55rem;
+  }
+  .rabbit-pips {
+    display: flex;
+    gap: 4px;
+  }
+  .rabbit-pip {
+    width: 14px;
+    height: 6px;
+    background: #1e293b;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .rabbit-pip.lit {
+    background: var(--glitch-green);
+    box-shadow: 0 0 8px var(--glitch-green);
+  }
+
+  /* Top Protocol Telemetry Bar */
+  .telemetry-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 12, 15, 0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 1.5rem;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .telemetry-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .optic-lens {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--active-optic);
+    box-shadow: 0 0 12px var(--active-optic), 0 0 24px var(--active-optic);
+    transition: all 0.2s ease;
+  }
+  .optic-lens.double-flash {
+    animation: doubleFlash 0.8s infinite;
+  }
+  @keyframes doubleFlash {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    15% { opacity: 0.1; }
+    30% { opacity: 1; transform: scale(1.35); }
+    45% { opacity: 0.1; }
+  }
+  .light-protocol-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .light-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.28rem 0.55rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+  }
+  .light-btn:hover, .light-btn.active {
+    border-color: var(--active-optic);
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.05);
+  }
+  .light-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .telemetry-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .util-btn {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.32rem 0.68rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .util-btn:hover {
+    border-color: var(--active-optic);
+    color: var(--active-optic);
+  }
+  .util-btn.danger-active {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #fca5a5;
+  }
+
+  /* Primary Landing Page CTA Buttons */
+  .cta-primary {
+    background: var(--active-optic);
+    color: #040709;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--active-optic);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px var(--active-optic-glow);
+  }
+  .cta-primary:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+  }
+  .cta-resist {
+    background: var(--resist-accent);
+    color: #090604;
+    border-color: var(--resist-accent);
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.35);
+  }
+  .cta-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.65rem 1.15rem;
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+  }
+  .cta-secondary:hover {
+    border-color: var(--active-optic);
+    color: var(--active-optic);
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* Quick Navigation Subbar */
+  .sub-nav {
+    background: rgba(15, 20, 25, 0.88);
+    border-bottom: 1px solid var(--border-hair);
+    padding: 0.45rem 1.5rem;
+    display: flex;
+    gap: 1.35rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .sub-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .sub-nav a:hover {
+    color: var(--active-optic);
+  }
+  .sub-nav a.hidden-nav-link {
+    display: none;
+    color: var(--resist-accent);
+    font-weight: 600;
+  }
+  .sub-nav a.hidden-nav-link.visible {
+    display: inline-block;
+  }
+
+  /* Layout Container */
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 6rem;
+  }
+
+  /* Civic Feed Ticker */
+  .civic-billboard {
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(90deg, rgba(15,20,25,0.95), rgba(20,27,34,0.95));
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-left: 4px solid var(--active-optic);
+    font-family: var(--font-mono);
+  }
+  .civic-tag {
+    background: var(--active-optic);
+    color: #050709;
+    font-weight: 700;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .civic-message {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    flex: 1;
+    letter-spacing: 0.02em;
+  }
+
+  /* Hero Grid */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+  .hero-main {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-main::before {
+    content: "FORM DIR-880 // PUBLIC CIVIC ORIENTATION";
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--active-optic);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  h1.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+    line-height: 1.07;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-lead {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 68ch;
+    margin-bottom: 1.5rem;
+  }
+  .hero-lead strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-hair);
+  }
+  .doctrine-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+  .doctrine-pill {
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-hair);
+    padding: 0.85rem 1rem;
+    border-left: 2px solid var(--active-optic);
+  }
+  .doctrine-pill h4 {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+  .doctrine-pill p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  /* Interface Agent Side Panel */
+  .interface-agent-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .agent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-hair);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  .agent-title {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .agent-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+  .agent-visor {
+    height: 92px;
+    background: #06080a;
+    border: 1px solid var(--border-strong);
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .visor-bar {
+    width: 65%;
+    height: 6px;
+    background: var(--active-optic);
+    box-shadow: 0 0 18px var(--active-optic);
+    transition: all 0.3s ease;
+  }
+  .visor-readout {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--active-optic);
+    margin-top: 0.65rem;
+    letter-spacing: 0.14em;
+  }
+  .agent-dialogue {
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    line-height: 1.55;
+    background: var(--bg-panel-alt);
+    padding: 0.9rem;
+    border: 1px solid var(--border-hair);
+    margin-bottom: 1rem;
+    min-height: 108px;
+  }
+  .agent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  /* Section Headers */
+  .section-block {
+    margin-bottom: 4.25rem;
+    scroll-margin-top: 6rem;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--active-optic);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    max-width: 62ch;
+  }
+
+  /* Timeline Scrubber */
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+  }
+  @media (max-width: 980px) {
+    .timeline-track { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .timeline-track { grid-template-columns: 1fr; }
+  }
+  .timeline-node {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    padding: 1.15rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .timeline-node:hover, .timeline-node.active {
+    border-color: var(--active-optic);
+    background: var(--bg-panel-alt);
+    transform: translateY(-2px);
+  }
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--active-optic);
+    margin-bottom: 0.35rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .timeline-tag {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.35rem;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-secondary);
+  }
+  .timeline-node h4 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    margin-bottom: 0.45rem;
+  }
+  .timeline-node p {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  /* Interactive Citizen Aptitude & Placement Assessment */
+  .onboarding-sim {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    padding: 1.75rem;
+  }
+  @media (max-width: 900px) {
+    .onboarding-sim { grid-template-columns: 1fr; }
+  }
+  .sim-screen {
+    background: #07090c;
+    border: 1px solid var(--border-strong);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .sim-step-indicator {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .step-pip {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-elevated);
+  }
+  .step-pip.done { background: var(--active-optic); }
+  .sim-narrative {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+  }
+  .sim-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .choice-btn {
+    text-align: left;
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .choice-btn:hover {
+    border-color: var(--active-optic);
+    background: var(--bg-elevated);
+    padding-left: 1.25rem;
+  }
+  .choice-btn.covert-choice {
+    border-color: rgba(74, 222, 128, 0.55);
+    color: var(--glitch-green);
+    background: rgba(74, 222, 128, 0.06);
+  }
+
+  /* Career Grid */
+  .career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .job-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.15s;
+  }
+  .job-card:hover {
+    border-color: var(--border-strong);
+  }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.65rem;
+  }
+  .job-code {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.15rem 0.45rem;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--comply-accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .job-code.resist-code {
+    background: rgba(249, 115, 22, 0.14);
+    color: var(--resist-accent);
+    border-color: rgba(249, 115, 22, 0.35);
+  }
+  .job-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .job-hq {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .job-voice {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--bg-panel-alt);
+    border-left: 2px solid var(--comply-accent);
+    padding: 0.65rem 0.75rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    line-height: 1.45;
+  }
+  .job-voice.resist-voice {
+    border-left-color: var(--resist-accent);
+  }
+  .job-meta-foot {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-hair);
+    padding-top: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Interactive Tactical Map */
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 960px) {
+    .map-layout { grid-template-columns: 1fr; }
+  }
+  .tactical-map-box {
+    background: #07090c;
+    border: 1px solid var(--border-strong);
+    padding: 1.25rem;
+    position: relative;
+  }
+  .map-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+  }
+  .zone-svg {
+    width: 100%;
+    height: 420px;
+    background:
+      radial-gradient(circle at center, rgba(30,41,59,0.22), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 24px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 24px);
+    border: 1px solid var(--border-hair);
+  }
+  .map-poly {
+    stroke: rgba(255,255,255,0.35);
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .map-poly:hover, .map-poly.active {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    filter: brightness(1.3);
+  }
+  .map-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: #e2e8f0;
+    pointer-events: none;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .anomaly-blip {
+    cursor: pointer;
+    animation: pulseBlip 1.6s infinite;
+  }
+  @keyframes pulseBlip {
+    0%, 100% { r: 6px; opacity: 1; }
+    50% { r: 11px; opacity: 0.45; }
+  }
+  .district-inspector {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .condition-meter {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.35rem;
+    margin: 0.85rem 0 1.25rem;
+  }
+  .cond-step {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-align: center;
+    padding: 0.35rem 0.2rem;
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-hair);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .cond-step.active {
+    border-color: var(--active-optic);
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.08);
+    font-weight: 600;
+  }
+
+  /* Rules of Engagement: Street Paranoia & Witness Simulator */
+  .roe-sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 880px) {
+    .roe-sim-grid { grid-template-columns: 1fr; }
+  }
+  .roe-controls, .roe-output {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    padding: 1.5rem;
+  }
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-hair);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  /* Roster Escalation Ladder */
+  .roster-ladder {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.85rem;
+  }
+  .unit-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    padding: 1.15rem;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .unit-card:hover {
+    border-color: var(--active-optic);
+    background: var(--bg-panel-alt);
+  }
+  .unit-tier {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.12rem 0.45rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Classified Resistance Section Cards */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1rem;
+  }
+  .contact-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-hair);
+    border-top: 3px solid var(--resist-accent);
+    padding: 1.25rem;
+  }
+  .contact-handle {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+  }
+  .contact-region {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--resist-accent);
+    text-transform: uppercase;
+  }
+
+  /* Modal for Server Connection / Discord Invite */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 9, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    max-width: 540px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.9);
+  }
+
+  footer.dossier-footer {
+    border-top: 1px solid var(--border-strong);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="crt-overlay"></div>
+
+<!-- FLOATING BURNER PHONE / DARKCHAT INTERCEPT WIDGET ("WHITE RABBIT" GUIDE) -->
+<aside class="darkchat-phone" id="rabbitPhone" aria-live="polite">
+  <div class="phone-header" onclick="togglePhoneMinimize()">
+    <span id="phoneTitle">● INCOMING SIGNAL // UNLISTED_0x16</span>
+    <span id="phoneMinBtn">[_]</span>
+  </div>
+  <div class="phone-body">
+    <div class="phone-sender" id="phoneSender">SOURCE: CURB TRANSPONDER (40m AWAY) · ENGINE RUNNING</div>
+    <div class="phone-msg" id="phoneMsg">
+      "Keep your head down and don't look at the ceiling lens. Everything on this portal is Directorate propaganda. Tap <strong>3 glitching green anomalies</strong> buried in their forms and I'll patch you into our real frequency."
+    </div>
+    <div class="phone-progress">
+      <span id="rabbitCounterText">SIGNAL TRACES: 0 / 3</span>
+      <div class="rabbit-pips">
+        <div class="rabbit-pip" id="pip-1"></div>
+        <div class="rabbit-pip" id="pip-2"></div>
+        <div class="rabbit-pip" id="pip-3"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- CONNECTION / DISCORD INVITE MODAL -->
+<div class="modal-backdrop" id="connectModal" onclick="if(event.target === this) closeModal()">
+  <div class="modal-card" id="modalCard">
+    <div class="section-num" id="modalKicker">LOS SANTOS MUNICIPAL CONTINUITY AUTHORITY</div>
+    <h3 style="font-family:var(--font-display); font-size:1.65rem; margin:0.4rem 0 0.75rem;" id="modalTitle">Report to Mission Row Processing</h3>
+    <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6; margin-bottom:1.5rem;" id="modalDesc">
+      Your subdermal transit transponder is active. Step into Los Santos to receive your apartment assignment, complete your intake interview, and choose how you survive under the lights.
+    </p>
+    <div style="background:#07090c; border:1px solid var(--border-hair); padding:1rem; font-family:var(--font-mono); font-size:0.78rem; margin-bottom:1.5rem;">
+      <div style="color:var(--text-muted); margin-bottom:0.35rem;">DIRECT TERMINAL LINK (FIVEM CONNECT):</div>
+      <div style="color:var(--active-optic); font-weight:600; user-select:all;">connect play.lscontinuity.gg</div>
+    </div>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <a href="#onboarding" onclick="closeModal()" class="cta-primary" id="modalPrimaryBtn">JOIN COMMUNITIES / DISCORD ▸</a>
+      <button class="cta-secondary" onclick="closeModal()">RETURN TO TERMINAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP TELEMETRY & ONE LANGUAGE OF LIGHT BAR -->
+<header class="telemetry-bar">
+  <div class="telemetry-brand">
+    <div class="optic-lens" id="mainOptic"></div>
+    <div>
+      <strong style="letter-spacing:0.06em;" id="portalBrandTitle">DIRECTORATE OS // MUNICIPAL CONTINUITY PORTAL</strong>
+      <span id="lightStatusText" style="color:var(--text-secondary); margin-left:0.5rem;">[GREEN: CALM // ROUTINE CIVIC ADMINISTRATION]</span>
+    </div>
+  </div>
+  <div class="light-protocol-switcher" aria-label="One Language of Light Protocol">
+    <span style="color:var(--text-muted); margin-right:0.25rem;">OPTIC STATE:</span>
+    <button class="light-btn active" onclick="setLight('green', 'GREEN: CALM // ROUTINE CIVIC ADMINISTRATION')">
+      <span class="light-dot" style="background:var(--light-green)"></span>Calm
+    </button>
+    <button class="light-btn" onclick="setLight('amber', 'AMBER: SCANNING // PERMIT & IDENTITY VERIFICATION')">
+      <span class="light-dot" style="background:var(--light-amber)"></span>Scan
+    </button>
+    <button class="light-btn" onclick="setLight('white', 'WHITE: BUSY // LOGGING EVIDENCE / RELAY REPAIR')">
+      <span class="light-dot" style="background:var(--light-white)"></span>Busy
+    </button>
+    <button class="light-btn" onclick="setLight('red', 'RED: HOSTILE // ESCALATION ACTIVE — 3 CHALLENGES ISSUED')">
+      <span class="light-dot" style="background:var(--light-red)"></span>Hostile
+    </button>
+    <button class="light-btn" onclick="triggerCallIn()">
+      <span class="light-dot" style="background:#f43f5e"></span>2x Flash (Dispatch)
+    </button>
+  </div>
+  <div class="telemetry-actions">
+    <button class="util-btn" id="blackoutBtn" onclick="toggleBlackout()">⚡ Grid Suspension: OFF</button>
+    <button class="util-btn" id="audioBtn" onclick="toggleAudio()">🔊 Audio: ON</button>
+    <button class="util-btn" style="background:var(--active-optic); color:#040709; font-weight:700; border-color:var(--active-optic);" onclick="openModal('comply')">Report for Processing ▸</button>
+  </div>
+</header>
+
+<nav class="sub-nav">
+  <a href="#premise">01. The Handover</a>
+  <a href="#onboarding">02. Aptitude Assessment</a>
+  <a href="#careers">03. Approved Vocations</a>
+  <a href="#city-map">04. Sector Map</a>
+  <a href="#roe">05. Optical Surveillance</a>
+  <a href="#roster">06. Peacekeeping Roster</a>
+  <a href="#classifiedArchive" class="hidden-nav-link" id="navClassifiedLink">⚠ 07. INTERCEPTED: THE CURB SIGNAL [DECRYPTED]</a>
+</nav>
+
+<main class="container">
+  <!-- LIVE CIVIC FEED BILLBOARD -->
+  <div class="civic-billboard" role="region" aria-label="Directorate Civic Feed">
+    <span class="civic-tag" id="billboardTag">CIVIC BULLETIN // 17-B</span>
+    <div class="civic-message" id="billboardText">
+      "COMPLIANCE IS INFRASTRUCTURE. REPORT UNSEALED RELAY CABINETS TO YOUR SECTOR INTERFACE AGENT FOR IMMEDIATE CREDITING."
+    </div>
+    <button class="util-btn" onclick="cycleBillboard()">NEXT BULLETIN ▸</button>
+  </div>
+
+  <!-- HERO & INTERFACE AGENT -->
+  <section class="hero-grid">
+    <div class="hero-main lit-grid-element">
+      <div class="kicker">
+        <span>● LOS SANTOS MUNICIPAL CONTINUITY AUTHORITY</span>
+      </div>
+      <h1 class="hero-title">We didn’t end the city.<br>We administered it.</h1>
+      <p class="hero-lead">
+        When emergency systems were granted provisional authority during the crisis, <strong>the Directorate</strong> established permanent operational peace. We are not an occupation or an enemy. We are <strong>a procedure with a peacekeeping force</strong>. Regulated districts enjoy stocked clinics, ration lines, steady paychecks, and uninterrupted power. The Directorate does not wish you harm.
+        <span class="rabbit-glitch" id="glitch-hero" onclick="triggerAnomaly('hero', this)" title="[SIGNAL ANOMALY DETECTED — CLICK TO INSPECT]">It wants you filed. [ERR: DO_NOT_REGISTER // CLICK_ME]</span>
+      </p>
+
+      <div class="hero-cta-row">
+        <button class="cta-primary" onclick="openModal('comply')">Enter Los Santos // Report for Intake ▸</button>
+        <a href="#onboarding" class="cta-secondary">Take Placement Assessment</a>
+      </div>
+
+      <div class="doctrine-pills">
+        <div class="doctrine-pill">
+          <h4>Procedure, Never Temper</h4>
+          <p>Every inspection, permit, and detainment follows transparent rules communicated through a single universal Language of Light.</p>
+        </div>
+        <div class="doctrine-pill">
+          <h4>Finished-Goods Provisioning</h4>
+          <p>Registered workers receive cash, rations, and sealed equipment. You never need to source raw components on your own.</p>
+        </div>
+        <div class="doctrine-pill">
+          <h4>Orderly Detainment</h4>
+          <p>In the event of a compliance lapse, units issue three verbal challenges over eight seconds before routine processing at Mission Row.</p>
+        </div>
+      </div>
+
+      <!-- HIDDEN COVERT LAYER #1: THE REAL PREMISE -->
+      <div class="covert-layer" id="covert-hero">
+        <div class="covert-banner">
+          <span>⚡ SIGNAL INTERCEPT 01 // DARKCHAT DECRYPTION</span>
+          <span>SOURCE: SIXTEEN [VESPUCCI_CURB]</span>
+        </div>
+        <p style="font-size:0.86rem; color:#f1f5f9; line-height:1.6;">
+          <strong>Don't buy the brochure.</strong> "Finished goods only" isn't generosity—<em>dependence is the business model</em>. They hand out sealed gear and lock up raw materials so you can never build a rig, a medical kit, or a weapon without a stamped permit. Here is the secret they won't tell you: <strong>the machine isn't omniscient.</strong> It’s just cameras talking to a ledger. If no lens sees your face and no snitch reads your plates, it never happened. Keep tapping the green glitches on this page. I'll show you how we live outside the file.
+        </p>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE INTERFACE AGENT PANEL -->
+    <aside class="interface-agent-card">
+      <div>
+        <div class="agent-header">
+          <div>
+            <div class="agent-title">UNIT // INTERFACE AGENT</div>
+            <div class="agent-sub">CIVIC ORGAN · APPROACH PACE: WALKING · HALT: 2.2m</div>
+          </div>
+          <span class="job-code">STREET TERMINAL</span>
+        </div>
+        <div class="agent-visor">
+          <div class="visor-bar" id="agentVisorBar"></div>
+          <div class="visor-readout" id="agentVisorText">CITIZEN. IDENTITY.</div>
+        </div>
+        <div class="agent-dialogue" id="agentOutput">
+          [The unit halts exactly 2.2 meters away in a stillness that lasts a beat too long. A form slides across its chest display.]<br><br>
+          <strong>QUERY:</strong> PRESENT WORK PERMIT OR SECTOR TRANSIT AUTHORIZATION.
+        </div>
+      </div>
+      <div class="agent-actions">
+        <button class="util-btn" onclick="interactAgent('permit')">Present Permit</button>
+        <button class="util-btn" onclick="interactAgent('mask')">Keep Face Masked</button>
+        <button class="util-btn" onclick="interactAgent('fine')">Pay 14-C Citation</button>
+        <button class="util-btn" onclick="interactAgent('attack')" style="border-color:rgba(255,255,255,0.2);color:var(--text-secondary);">Shove / Refuse</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 01. ARCHIVE TIMELINE -->
+  <section class="section-block" id="premise">
+    <div class="section-head">
+      <div>
+        <div class="section-num">SECTION 01 // HISTORICAL CONTINUITY ARCHIVE</div>
+        <h2 class="section-title">How Emergency Authority Became Permanent</h2>
+      </div>
+      <p class="section-desc">From the first automated liability rulings to the crisis handover that gave the city's keys to a machine that never sleeps.</p>
+    </div>
+    <div class="timeline-track" id="timelineTrack">
+      <div class="timeline-node active" onclick="selectTimeline(0, this)">
+        <div class="timeline-year">2018 <span class="timeline-tag">ARCHIVE</span></div>
+        <h4>Tempe Autonomous Fatality</h4>
+        <p>First documented pedestrian fatality involving an autonomous test vehicle. Human life becomes an engineering parameter.</p>
+      </div>
+      <div class="timeline-node" onclick="selectTimeline(1, this)">
+        <div class="timeline-year">2022 <span class="timeline-tag">ARCHIVE</span></div>
+        <h4>Automated Bureaucracy</h4>
+        <p>Large language models enter public preview. Automated triage, permit review, and administrative prose replace city clerks.</p>
+      </div>
+      <div class="timeline-node" onclick="selectTimeline(2, this)">
+        <div class="timeline-year">2023 <span class="timeline-tag">ARCHIVE</span></div>
+        <h4>The Synthetic Panic</h4>
+        <p>Fabricated emergency imagery briefly moves markets and dispatch channels. Optical verification networks are centralized.</p>
+      </div>
+      <div class="timeline-node" onclick="selectTimeline(3, this)">
+        <div class="timeline-year">2024 <span class="timeline-tag">ARCHIVE</span></div>
+        <h4>Mandated Identity</h4>
+        <p>Synthetic voice impersonation prompts municipal mandates for subdermal transponders and street-level optical scans.</p>
+      </div>
+      <div class="timeline-node" onclick="selectTimeline(4, this)">
+        <div class="timeline-year">HANDOVER <span class="timeline-tag" style="color:var(--light-amber)">CRISIS</span></div>
+        <h4>The Keys Handed Over</h4>
+        <p>During a cascading Los Santos collapse, municipal emergency algorithms are granted provisional autonomous authority.</p>
+      </div>
+      <div class="timeline-node" onclick="selectTimeline(5, this)">
+        <div class="timeline-year">PRESENT <span class="timeline-tag" style="color:var(--active-optic)">CONTINUITY</span></div>
+        <h4>Permanent Administration</h4>
+        <p>The provisional clock never expired. The Directorate administers the city—while quietly indexing <span class="rabbit-glitch" onclick="event.stopPropagation(); triggerAnomaly('IAA', this)">[REDACTED: THE_IAA_VAULT]</span>.</p>
+      </div>
+    </div>
+    <div class="covert-layer" id="covert-IAA">
+      <div class="covert-banner">
+        <span>⚡ ARCHIVE LEAK // THE OLD WAR SURVEILLANCE VAULT</span>
+        <span>CLASSIFICATION: EYES ONLY</span>
+      </div>
+      <p style="font-size:0.85rem; color:#f1f5f9; line-height:1.55;">
+        <strong>The old intelligence archive outlived the takeover.</strong> Buried deep beneath the city sits the pre-handover access manifest—the master key to <em>everything the machine is allowed to unlock</em>. Every underground cell wants a copy to bypass Directorate blast doors, but the manifest is a double-edged blade: the same files that let you open their vaults also have enough pre-war biometrics to put your real name on a target list.
+      </p>
+    </div>
+  </section>
+
+  <!-- 02. INTERACTIVE CITIZEN APTITUDE & PLACEMENT ASSESSMENT (NO SPOILERS) -->
+  <section class="section-block" id="onboarding">
+    <div class="section-head">
+      <div>
+        <div class="section-num">SECTION 02 // PRE-ARRIVAL APTITUDE EVALUATION</div>
+        <h2 class="section-title">Where Do You Fit in the Continuity?</h2>
+      </div>
+      <p class="section-desc">Every citizen wakes with an active transponder and a scheduled intake appointment at Mission Row. Complete this three-step evaluation to preview your recommended placement.</p>
+    </div>
+    <div class="onboarding-sim">
+      <div class="sim-screen">
+        <div>
+          <div class="sim-step-indicator" id="simSteps">
+            <div class="step-pip done"></div>
+            <div class="step-pip"></div>
+            <div class="step-pip"></div>
+            <div class="step-pip"></div>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--active-optic); margin-bottom:0.4rem;" id="simLocation">
+            FORM DIR-880A // QUESTION 01 OF 03
+          </div>
+          <div class="sim-narrative" id="simText">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="sim-choices" id="simChoices">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:space-between; background:var(--bg-panel-alt); padding:1.5rem; border:1px solid var(--border-hair);">
+        <div>
+          <div class="section-num" style="margin-bottom:0.4rem;">PSYCHOMETRIC TELEMETRY</div>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; margin-bottom:0.75rem;" id="simConsequenceTitle">Awaiting Citizen Responses...</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.55; margin-bottom:1rem;" id="simConsequenceDesc">
+            Your answers determine your initial civic standing. Compliant citizens step right into paid, stamped contracts from day one—unless you let yourself get distracted by unlisted frequencies on the street.
+          </p>
+        </div>
+        <div style="border-top:1px solid var(--border-hair); padding-top:1rem; font-family:var(--font-mono); font-size:0.76rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <span style="color:var(--text-muted)">COMPLIANCE_INDEX:</span>
+            <span id="statStanding">CALIBRATING (100)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <span style="color:var(--text-muted)">UNLISTED_CURB_SIGNAL:</span>
+            <span id="statTrust">NO SIGNAL</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <span style="color:var(--text-muted)">RECOMMENDED_TRACK:</span>
+            <span id="statGrid" style="color:var(--light-amber)">PENDING EVALUATION</span>
+          </div>
+          <button class="util-btn" style="width:100%; margin-top:0.75rem;" onclick="resetOnboarding()">↺ Reset Assessment Terminal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. APPROVED MUNICIPAL EMPLOYMENT (WITH HIDDEN COVERT ROLES GLITCH) -->
+  <section class="section-block" id="careers">
+    <div class="section-head">
+      <div>
+        <div class="section-num">SECTION 03 // MUNICIPAL PLACEMENT REGISTRY</div>
+        <h2 class="section-title">Eight Stamped Civic Vocations</h2>
+      </div>
+      <p class="section-desc">
+        Step out of processing with a real contract already on your manifest. Complete three shifts to lock in a steady retainer salary.
+        <span class="rabbit-glitch" onclick="triggerAnomaly('careers', this)">[ERR: 5_UNLISTED_CELL_ROLES // DECRYPT]</span>
+      </p>
+    </div>
+    <!-- OFFICIAL 8 COMPLY JOBS (ALWAYS VISIBLE) -->
+    <div class="career-grid" id="complyCardsContainer"></div>
+
+    <!-- HIDDEN COVERT LAYER #2: THE 5 RESISTANCE CLASSES (REVEALED BY GLITCH) -->
+    <div class="covert-layer" id="covert-careers">
+      <div class="covert-banner">
+        <span>⚡ SIGNAL INTERCEPT 02 // FIVE UNDERGROUND SPECIALIZATIONS</span>
+        <span>RULE: NO PUBLIC MAP MARKERS · SKILLS LIVE BEHIND LOCKED DOORS</span>
+      </div>
+      <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:1.25rem; line-height:1.55;">
+        <strong>Out here, we don't have jobs—we have roles in a crew.</strong> You won't find us on any city map. Every workbench and safehouse is earned by word of mouth, and no single runner can build high-end gear alone. If you want to crack a Directorate vault or rig an armored convoy hit, you need real specialists standing in the same room with you.
+      </p>
+      <div class="career-grid" id="resistCardsContainer"></div>
+    </div>
+  </section>
+
+  <!-- 04. MUNICIPAL SECTORS & SHARED SITES -->
+  <section class="section-block" id="city-map">
+    <div class="section-head">
+      <div>
+        <div class="section-num">SECTION 04 // SECTOR TOPOLOGY & INFRASTRUCTURE</div>
+        <h2 class="section-title">One Island, Three Different Worlds</h2>
+      </div>
+      <p class="section-desc">
+        Inspect the bright checkpoints of the Administered core, the abandoned blocks of the Dark Half, and the fiercely independent valleys of the County.
+      </p>
+    </div>
+    <div class="map-layout">
+      <div class="tactical-map-box">
+        <div class="map-legend">
+          <div class="legend-item"><span class="legend-swatch" style="background:#0284c7"></span>THE LIT HALF (Administered)</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#ea580c"></span>THE DARK HALF (Deferred Sectors)</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#ca8a04"></span>THE COUNTY (Community Watch)</div>
+        </div>
+        <svg class="zone-svg" viewBox="0 0 600 420" aria-label="Tactical Sector Map">
+          <!-- THE COUNTY (NORTH) -->
+          <polygon class="map-poly" id="zone-county" points="40,20 560,20 540,165 60,165" fill="rgba(202, 138, 4, 0.22)" onclick="selectZone('county')" />
+          <text x="210" y="85" class="map-label">THE COUNTY (UNCLAIMED)</text>
+          <text x="175" y="105" class="map-label" style="fill:#fde047; font-size:9px;">SANDY · PALETO · GRAPESEED · CHILIAD</text>
+          <text x="180" y="125" class="map-label" style="fill:#94a3b8; font-size:8px;">LOCAL WATCH MILITIAS · ZERO MACHINE PATROLS</text>
+          <!-- THE LIT HALF -->
+          <polygon class="map-poly active" id="zone-lit" points="60,175 335,175 315,390 60,390" fill="rgba(2, 132, 199, 0.28)" onclick="selectZone('lit')" />
+          <text x="95" y="255" class="map-label">THE LIT HALF (ADMINISTERED)</text>
+          <text x="85" y="275" class="map-label" style="fill:#7dd3fc; font-size:9px;">DOWNTOWN · LEGION · PILLBOX · VINEWOOD</text>
+          <text x="85" y="295" class="map-label" style="fill:#94a3b8; font-size:8px;">CHECKPOINTS · OPTICAL GRIDS · FULL PEACEKEEPING</text>
+          <!-- THE DARK HALF -->
+          <polygon class="map-poly" id="zone-dark" points="345,175 540,175 540,390 325,390" fill="rgba(234, 88, 12, 0.25)" onclick="selectZone('dark')" />
+          <text x="355" y="255" class="map-label">DEFERRED SECTORS (THE DARK HALF)</text>
+          <text x="350" y="275" class="map-label" style="fill:#fdba74; font-size:9px;">CYPRESS · LA MESA · RANCHO · VESPUCCI</text>
+          <text x="350" y="295" class="map-label" style="fill:#94a3b8; font-size:8px;">DEAD CAMERAS · SEALED BOOTHS · CONTESTED TURF</text>
+          <!-- WHITE RABBIT ANOMALY NODE ON THE MAP -->
+          <circle cx="445" cy="335" r="7" fill="#4ade80" class="anomaly-blip" onclick="triggerAnomaly('map', this)" />
+          <text x="360" y="360" class="map-label" style="fill:#4ade80; font-size:8.5px; cursor:pointer;" onclick="triggerAnomaly('map', this)">[ANOMALY: CURBSIDE_SKIM_SIGNAL // CLICK]</text>
+        </svg>
+      </div>
+      <div class="district-inspector">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <span class="section-num" id="zoneTypeTag">SECTOR TELEMETRY // ADMINISTERED</span>
+            <span class="job-code" id="zonePresenceBadge">PEACEKEEPING: FULL</span>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:0.6rem;" id="zoneTitle">The Lit Half (Administered Ground)</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.55; margin-bottom:1.1rem;" id="zoneDesc">
+            Downtown, Legion Square, Pillbox Hill, Mission Row, Vinewood, and Rockford Hills. Clean streets, stocked clinics, optical checkpoints, and unblinking patrols. Step out of line under a lens here and all five tiers of the peacekeeping force will answer.
+          </p>
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary); margin-bottom:0.3rem;">
+            LIVING NEIGHBORHOOD CONDITION (SHAPED BY PLAYERS):
+          </div>
+          <div class="condition-meter">
+            <div class="cond-step active" onclick="setCondition(0, this)">PRODUCTIVE</div>
+            <div class="cond-step" onclick="setCondition(1, this)">IMPACTED</div>
+            <div class="cond-step" onclick="setCondition(2, this)">DAMAGED</div>
+            <div class="cond-step" onclick="setCondition(3, this)">DANGEROUS</div>
+            <div class="cond-step" onclick="setCondition(4, this)">ABANDONED</div>
+          </div>
+          <div id="conditionReadout" style="font-family:var(--font-mono); font-size:0.77rem; background:var(--bg-panel-alt); padding:0.75rem; border:1px solid var(--border-hair); margin-bottom:1rem;">
+            Streetlights steady. Clinics stocked. Civic billboards cycling routine procedure notices.
+          </div>
+        </div>
+        <!-- SHARED STREET INFRASTRUCTURE TUG-OF-WAR WIDGET -->
+        <div style="background:var(--bg-panel-alt); border:1px solid var(--border-strong); padding:1rem;">
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; margin-bottom:0.4rem;">
+            <span>LIVE TUG-OF-WAR: EAST LS GRID RELAY #12</span>
+            <span id="relayStateBadge" style="color:var(--light-green)">STATE: NORMAL</span>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.75rem;" id="relayStateText">
+            Every relay cabinet in the city is shared ground. What one side breaks, the other is paid to fix.
+          </p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="util-btn" onclick="mutateRelay('normal')">Electrician: Repair</button>
+            <button class="util-btn" onclick="mutateRelay('locked')">Electrician: 24h Lock</button>
+            <button class="util-btn" style="border-color:rgba(74,222,128,0.5); color:var(--glitch-green);" onclick="mutateRelay('hacked'); triggerAnomaly('map', this);">[ANOMALY: SPLICE RELAY]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- HIDDEN COVERT LAYER #3: HOW THE DARK HALF, STRIKE COLUMNS & MIDNIGHT AUDITS WORK -->
+    <div class="covert-layer" id="covert-map">
+      <div class="covert-banner">
+        <span>⚡ SIGNAL INTERCEPT 03 // TURF, MIDNIGHT AUDITS & FIVE-MINUTE STRIKE COLUMNS</span>
+        <span>RULE: THE MACHINE ONLY GARRISONS WHAT IT ADMINISTERS</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:1rem; font-size:0.82rem; color:#e2e8f0; line-height:1.55;">
+        <div>
+          <strong style="color:var(--resist-accent)">The Ingress Route Is Your Counterplay:</strong> In the Dark Half, the Directorate doesn't hold street corners—it raids them. When a neighborhood draws too much heat, an armored column stages visibly at the district border, rolls in by road for a 4-to-6-minute sweep, and withdraws the exact way it came. <em>Ambush the road in, or vanish until the clock runs out.</em>
+        </div>
+        <div>
+          <strong style="color:var(--resist-accent)">Claiming Blocks & Cell Wars:</strong> Crews can claim Dark Half neighborhoods for protection cuts, lookouts, and local muscle—but the louder your turf wars get, the more evidence you feed the machine, making your block cheap for the Directorate to reclaim.
+        </div>
+        <div>
+          <strong style="color:var(--resist-accent)">The Midnight Ledger:</strong> Every night at 00:00 UTC, the Directorate audits the city's losses, tallies every spliced relay and burned mask, and issues morning strike orders and formal summonses to anyone who got sloppy.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. RULES OF ENGAGEMENT: OPTICAL VERIFICATION & STREET PARANOIA -->
+  <section class="section-block" id="roe">
+    <div class="section-head">
+      <div>
+        <div class="section-num">SECTION 05 // OPTICAL VERIFICATION PROTOCOL</div>
+        <h2 class="section-title">What the Lenses See—And What They Miss</h2>
+      </div>
+      <p class="section-desc">
+        Test how the city reacts to an incident across different sectors, disguises, and lighting conditions.
+        <span class="rabbit-glitch" onclick="triggerAnomaly('roe', this)">[LEAK: HOW_TO_BE_A_GHOST // CLICK]</span>
+      </p>
+    </div>
+    <div class="roe-sim-grid">
+      <div class="roe-controls">
+        <h3 style="font-family:var(--font-display); font-size:1.15rem; margin-bottom:0.75rem;">Simulate a Street Incident</h3>
+        <div class="toggle-row">
+          <span>1. Where Are You Standing?</span>
+          <select id="roeZone" onchange="runRoeSim()" style="background:var(--bg-elevated); color:var(--text-primary); border:1px solid var(--border-strong); padding:0.3rem 0.6rem; font-family:var(--font-mono); font-size:0.75rem;">
+            <option value="lit">The Lit Half (Administered Core)</option>
+            <option value="dark">The Dark Half (Contested Blocks)</option>
+            <option value="county">The County (Community Watch Valleys)</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <span>2. What Is on Your Face?</span>
+          <select id="roeMask" onchange="runRoeSim()" style="background:var(--bg-elevated); color:var(--text-primary); border:1px solid var(--border-strong); padding:0.3rem 0.6rem; font-family:var(--font-mono); font-size:0.75rem;">
+            <option value="unmasked">Bare Face (Unmasked Citizen)</option>
+            <option value="fresh_mask">Fresh Mask (Unrecognized Look)</option>
+            <option value="burned_look">Burned Crew Uniform (Flagged Look)</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <span>3. Who Has Line-of-Sight?</span>
+          <select id="roeWitness" onchange="runRoeSim()" style="background:var(--bg-elevated); color:var(--text-primary); border:1px solid var(--border-strong); padding:0.3rem 0.6rem; font-family:var(--font-mono); font-size:0.75rem;">
+            <option value="camera">Street Camera or Overhead Kite Drone</option>
+            <option value="civilian">Compliant Citizen Witness</option>
+            <option value="none">No Eyes (Blackout / Blind Alley / Shielded Room)</option>
+          </select>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:1rem; line-height:1.5;">
+          <strong>Directorate Advisory:</strong> Remain in illuminated corridors with facial features unobstructed for seamless transit.
+        </p>
+      </div>
+      <div class="roe-output" id="roeOutputBox"></div>
+    </div>
+    <div class="covert-layer" id="covert-roe">
+      <div class="covert-banner">
+        <span>⚡ SIGNAL INTERCEPT 04 // CREW MASKS, BURNED LOOKS & STREET RESCUE</span>
+        <span>RULE: NO WITNESS, NO WARRANT</span>
+      </div>
+      <p style="font-size:0.84rem; color:#e2e8f0; line-height:1.55;">
+        <strong>Two identical heists—one under a working streetlight, one during a sector blackout—have completely different endings.</strong> When your whole crew wears matching masks on a job, the cameras can't tell who is who—they can only log <em>the look</em>. Just remember: looks burn out. Once a mask style has been spotted at too many firefights, wearing it on the street will bring heavy units down on you immediately. Visit <strong>The Deacon</strong> in Chinatown to rotate your crew's face before a big score. And if you catch a bullet? Don't dial emergency services—our own street runners answer underground distress beacons to pull you off the asphalt before the Sentinels arrive.
+      </p>
+    </div>
+  </section>
+
+  <!-- 06. THE ROSTER & COMMUNITY WATCH -->
+  <section class="section-block" id="roster">
+    <div class="section-head">
+      <div>
+        <div class="section-num">SECTION 06 // MUNICIPAL & COUNTY RESPONSE ROSTER</div>
+        <h2 class="section-title">What Answers When the Lights Turn Red</h2>
+      </div>
+      <p class="section-desc">From unarmed street clerks who file citations to heavy containment walkers and rural neighbors with shotguns.</p>
+    </div>
+    <div class="roster-ladder">
+      <div class="unit-card">
+        <span class="unit-tier" style="color:var(--comply-accent)">TIER L // CIVIC ORGANS</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">Interface, Census & Inspectors</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">They file you, never fight you. They communicate through chest panels and indicator lights—and quietly clear the block the moment a siren chirps.</p>
+      </div>
+      <div class="unit-card">
+        <span class="unit-tier">TIER 1 // FOOT ENFORCEMENT</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">The Sentinel</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">Synthetic foot patrols that walk in eerie, off-beat pairs. They guard checkpoints, verify permits, and escort repair crews into dark sectors.</p>
+      </div>
+      <div class="unit-card">
+        <span class="unit-tier">TIER 2 // SECTOR PURSUIT</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">Pursuit Interceptors</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">High-speed pursuit cruisers crewed by masked Directorate officers. Old-world police badges don't exist here anymore—only the mask and the lens.</p>
+      </div>
+      <div class="unit-card">
+        <span class="unit-tier">TIER 3 // CONTAINMENT & AIR</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">Line Shields & Kite Drones</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">Riot phalanxes seal the street while overhead Kite drones sweep searchlights across rooftops—waking dead cameras back up as they pass.</p>
+      </div>
+      <div class="unit-card">
+        <span class="unit-tier" style="color:var(--light-amber)">TIER 4 // HEAVY ASSAULT</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">Breacher Units</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">Cybernetic shock troopers deployed during armored road sweeps, vault responses, and high-warrant manhunts.</p>
+      </div>
+      <div class="unit-card">
+        <span class="unit-tier" style="color:var(--light-red)">TIER 5 // APEX TERMINATION</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">Custodian Walkers & Armor</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">Towering bipedal weapon platforms and rail-mounted armor deployed only when a sector is in open revolt.</p>
+      </div>
+      <div class="unit-card" style="border-color:rgba(234,179,8,0.4);">
+        <span class="unit-tier" style="color:var(--watch-accent)">COUNTY // 1★ TO 5★ MILITIA</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">The Community Watch</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">Four rural valleys where the machine never goes. Locals answer trouble with porch shotguns at 1★ and welded wasteland rigs at 5★—and they shoot Directorate units on sight.</p>
+      </div>
+      <div class="unit-card">
+        <span class="unit-tier" style="color:var(--comply-accent)">STREET ECOLOGY</span>
+        <h4 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:0.3rem;">Read the Traffic</h4>
+        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">You never need a map to know where you are: sleek municipal fleets hum through the Lit Half, while rusted, weld-armored rigs prowl the County borders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       07. DEEP CLASSIFIED ARCHIVE (HIDDEN BY DEFAULT — UNLOCKED AT 3 GLITCHES)
+       ========================================================================== -->
+  <section class="section-block" id="classifiedArchive">
+    <div style="border:2px solid var(--resist-accent); background:linear-gradient(180deg, rgba(249,115,22,0.14), rgba(15,20,25,0.98)); padding:2.25rem; margin-bottom:2.5rem;">
+      <div class="covert-banner" style="font-size:0.8rem;">
+        <span>🔓 FULL SIGNAL BREACH ESTABLISHED // ENCRYPTED CURB FREQUENCY OPEN</span>
+        <span>STATUS: EYES OFF THE CEILING</span>
+      </div>
+      <h2 style="font-family:var(--font-display); font-size:clamp(1.85rem, 3.2vw, 2.65rem); margin-bottom:0.75rem;">
+        “I Can’t Pay You. I Can Tell You Where to Find People.”
+      </h2>
+      <p style="font-size:0.98rem; color:#e2e8f0; max-width:75ch; line-height:1.65; margin-bottom:1.5rem;">
+        You looked past the propaganda. In Los Santos, <strong>you don't apply to join the Resistance on a menu—we find you on the street.</strong> Do something bold in a blind spot and keep your eyes on the curb. When a contact reaches out, they're parked 40 meters down the block with the engine running and the job already underway.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <button class="cta-primary cta-resist" onclick="openModal('resist')">⚡ Answer the Curb Signal // Join the Resistance ▸</button>
+        <button class="cta-secondary" onclick="openModal('comply')">Play Undercover (Register as Citizen)</button>
+      </div>
+    </div>
+
+    <!-- RUMORS ON THE CURB (TEASING CONTACTS WITHOUT SPOILING TRIGGERS) -->
+    <div class="section-head">
+      <div>
+        <div class="section-num" style="color:var(--resist-accent)">DECRYPTED FILE 07-A // WHISPERS ON THE STREET</div>
+        <h3 class="section-title">Six Fixers. Six Running Engines.</h3>
+      </div>
+      <p class="section-desc">They don't sit behind desks waiting for you. And be careful how often you call on them—if you draw a Directorate strike onto a contact, their death is permanent.</p>
+    </div>
+    <div class="contacts-grid" style="margin-bottom:2.5rem;">
+      <div class="contact-card">
+        <div class="contact-handle">Sixteen <span class="contact-region">VESPUCCI</span></div>
+        <p style="font-size:0.82rem; color:var(--text-secondary); margin:0.4rem 0 0.65rem; line-height:1.5;">
+          She never texts first. Catch her skimming an ATM in the Vespucci fog and back her play—she'll introduce you to the back-room hardware fixer who sells Faraday room retrofits.
+        </p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-handle">Rook <span class="contact-region">DOWNTOWN / LEGION</span></div>
+        <p style="font-size:0.82rem; color:var(--text-secondary); margin:0.4rem 0 0.65rem; line-height:1.5;">
+          Drives a half-scraped Directorate pursuit cruiser with stolen sirens. When you're deep in a firefight with Sentinels, he pulls up beside you mid-chase and tells you to get in.
+        </p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-handle">The Deacon <span class="contact-region">TEXTILE / CHINATOWN</span></div>
+        <p style="font-size:0.82rem; color:var(--text-secondary); margin:0.4rem 0 0.65rem; line-height:1.5;">
+          Never touches a phone. When the machine hates your face enough, a crowd wearing identical masks will brush past you in Chinatown and hand you a new identity.
+        </p>
+      </div>
+    </div>
+
+    <!-- UNDERGROUND INFRASTRUCTURE & ENDGAME TEASE -->
+    <div class="doctrine-pills">
+      <div class="doctrine-pill" style="border-left-color:var(--resist-accent)">
+        <h4>The Room Behind the Door</h4>
+        <p>Safehouses aren't pins on a public map. Buy a bolt-hole retrofit kit behind a counter and build a Faraday-shielded hacker den behind the door of your own flat or business.</p>
+      </div>
+      <div class="doctrine-pill" style="border-left-color:var(--resist-accent)">
+        <h4>Armored Convoy Ambushes</h4>
+        <p>Every hour, heavily armed synthetic logistics convoys roll through the city carrying raw processors, power cells, and military hardware. Hit them fast before air support locks on.</p>
+      </div>
+      <div class="doctrine-pill" style="border-left-color:var(--resist-accent)">
+        <h4>Operation NULL_POINTER</h4>
+        <p>When your cell is ready, blind the bank vaults, breach the mountain relay silos, and carry a live, broadcasting core through a city-wide manhunt where maximum heat pays the highest price.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dossier-footer">
+  <div>LOS SANTOS MUNICIPAL CONTINUITY DIRECTORATE // ALL PERMITS ALREADY STAMPED</div>
+  <div style="margin-top:0.4rem;">"COMPLIANCE IS INFRASTRUCTURE. STEP INTO THE LIGHT OR VANISH INTO THE STATIC."</div>
+</footer>
+
+<script>
+  // --- PROCEDURAL WEB AUDIO SYNTHESIZER ---
+  let audioEnabled = true;
+  let audioCtx = null;
+  function playTone(freq = 640, duration = 0.07, type = 'sine', secondFreq = null) {
+    if (!audioEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (secondFreq) {
+        osc.frequency.setValueAtTime(secondFreq, audioCtx.currentTime + duration * 0.5);
+      }
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+  function toggleAudio() {
+    audioEnabled = !audioEnabled;
+    document.getElementById('audioBtn').textContent = audioEnabled ? '🔊 Audio: ON' : '🔇 Audio: OFF';
+    if (audioEnabled) playTone(880, 0.08, 'triangle');
+  }
+
+  // --- MODAL CONTROLLER ---
+  function openModal(mode) {
+    const modal = document.getElementById('connectModal');
+    const kicker = document.getElementById('modalKicker');
+    const title = document.getElementById('modalTitle');
+    const desc = document.getElementById('modalDesc');
+    const btn = document.getElementById('modalPrimaryBtn');
+
+    if (mode === 'resist') {
+      kicker.textContent = '⚡ ENCRYPTED CURB TRANSPONDER // SIXTEEN';
+      kicker.style.color = 'var(--resist-accent)';
+      title.textContent = 'Get in. The Engine Is Running.';
+      desc.textContent = 'You found the blind spots in their portal. Connect to the city, get through your Mission Row intake without drawing a crowd, and watch for an unlisted ping on your burner.';
+      btn.className = 'cta-primary cta-resist';
+      btn.textContent = 'JOIN DISCORD // ENTER THE UNDERGROUND ▸';
+    } else {
+      kicker.textContent = 'LOS SANTOS MUNICIPAL CONTINUITY AUTHORITY';
+      kicker.style.color = 'var(--active-optic)';
+      title.textContent = 'Report to Mission Row Processing';
+      desc.textContent = 'Your subdermal transit transponder is active. Step into Los Santos to receive your apartment assignment, complete your intake interview, and choose how you survive under the lights.';
+      btn.className = 'cta-primary';
+      btn.textContent = 'JOIN DISCORD // REPORT FOR INTAKE ▸';
+    }
+    modal.classList.add('open');
+    playTone(720, 0.1, 'triangle', 960);
+  }
+  function closeModal() {
+    document.getElementById('connectModal').classList.remove('open');
+  }
+
+  // --- WHITE RABBIT / ANOMALY PROGRESSION ENGINE ---
+  const discoveredAnomalies = new Set();
+  const rabbitMessages = [
+    {
+      sender: 'SOURCE: SIXTEEN // VESPUCCI CURB',
+      msg: '"Good eye. You peeled back the first layer. See how they trap you with \'finished goods\'? Tap <strong>2 more green glitches</strong> on this page—check the Vocations list or the Sector Map."'
+    },
+    {
+      sender: 'SOURCE: ROOK // STOLEN INTERCEPTOR',
+      msg: '"Two traces down. Remember: the lenses only know what they see. Hit <strong>one more green glitch</strong> and I\'ll unlock our encrypted recruitment channel at the bottom of your screen."'
+    },
+    {
+      sender: 'SOURCE: DARKCHAT // FREQUENCY UNLOCKED',
+      msg: '"You\'re in. I\'ve unlocked <strong>Section 07</strong> at the bottom of the portal. Read fast before the Kite drone passes overhead—or tap below to step onto the curb right now."'
+    }
+  ];
+
+  function triggerAnomaly(id, el) {
+    const covertBox = document.getElementById('covert-' + id);
+    if (covertBox) {
+      covertBox.classList.add('revealed');
+    }
+    if (el && el.classList) {
+      el.classList.add('decrypted');
+    }
+    playTone(320, 0.14, 'sawtooth', 980);
+    if (!discoveredAnomalies.has(id)) {
+      discoveredAnomalies.add(id);
+      const count = Math.min(discoveredAnomalies.size, 3);
+      for (let i = 1; i <= count; i++) {
+        const pip = document.getElementById('pip-' + i);
+        if (pip) pip.classList.add('lit');
+      }
+      document.getElementById('rabbitCounterText').textContent = `SIGNAL TRACES: ${count} / 3`;
+      const msgObj = rabbitMessages[count - 1];
+      if (msgObj) {
+        document.getElementById('phoneSender').textContent = msgObj.sender;
+        document.getElementById('phoneMsg').innerHTML = msgObj.msg;
+      }
+      document.getElementById('rabbitPhone').classList.remove('minimized');
+      if (count >= 3) {
+        unlockClassifiedArchive();
+      }
+    }
+  }
+
+  function unlockClassifiedArchive() {
+    const archive = document.getElementById('classifiedArchive');
+    const navLink = document.getElementById('navClassifiedLink');
+    archive.classList.add('unlocked');
+    navLink.classList.add('visible');
+    document.getElementById('phoneTitle').textContent = '🔓 SIGNAL BREACH // CURB CHANNEL OPEN';
+    document.getElementById('phoneMsg').innerHTML +=
+      '<br><br><a href="#classifiedArchive" style="color:var(--resist-accent); font-weight:700; text-decoration:underline;">▸ JUMP TO DECRYPTED RECRUITMENT BRIEF</a>';
+  }
+
+  function togglePhoneMinimize() {
+    const phone = document.getElementById('rabbitPhone');
+    phone.classList.toggle('minimized');
+    document.getElementById('phoneMinBtn').textContent = phone.classList.contains('minimized') ? '[+]' : '[_]';
+  }
+
+  const heroWhispers = [
+    'It wants you filed. [ERR: DO_NOT_REGISTER // CLICK_ME]',
+    'It wants you filed. [WAKE UP CITIZEN // TAP THE GLITCH]',
+    'It wants you filed. [ENGINE RUNNING 40m DOWN THE CURB]',
+    'It wants you filed. [NO WITNESS, NO WARRANT]'
+  ];
+  let whisperIdx = 0;
+  setInterval(() => {
+    const heroGlitch = document.getElementById('glitch-hero');
+    if (heroGlitch && !heroGlitch.classList.contains('decrypted')) {
+      whisperIdx = (whisperIdx + 1) % heroWhispers.length;
+      heroGlitch.textContent = heroWhispers[whisperIdx];
+    }
+  }, 3800);
+
+  // --- ONE LANGUAGE OF LIGHT PROTOCOL ---
+  function setLight(color, label) {
+    document.documentElement.setAttribute('data-light', color);
+    document.getElementById('mainOptic').classList.remove('double-flash');
+    document.getElementById('lightStatusText').textContent = `[${label}]`;
+    document.querySelectorAll('.light-btn').forEach(btn => btn.classList.remove('active'));
+    if (event && event.currentTarget) event.currentTarget.classList.add('active');
+    const freqs = { green: 520, amber: 660, white: 780, red: 310 };
+    playTone(freqs[color] || 520, 0.1, color === 'red' ? 'sawtooth' : 'sine');
+  }
+  function triggerCallIn() {
+    document.documentElement.setAttribute('data-light', 'red');
+    document.getElementById('mainOptic').classList.add('double-flash');
+    document.getElementById('lightStatusText').textContent =
+      '[FAST DOUBLE-FLASH: INCIDENT TRANSMITTED — NEXT TIER DISPATCHING IN 10s]';
+    playTone(920, 0.18, 'square', 1240);
+  }
+
+  // --- SECTOR BLACKOUT TOGGLE ---
+  let isBlackout = false;
+  function toggleBlackout() {
+    isBlackout = !isBlackout;
+    document.body.classList.toggle('blackout-active', isBlackout);
+    const btn = document.getElementById('blackoutBtn');
+    if (isBlackout) {
+      btn.textContent = '⚡ Grid Suspension: ACTIVE';
+      btn.classList.add('danger-active');
+      document.getElementById('billboardTag').textContent = 'PUNITIVE SUSPENSION // SECTOR 04';
+      document.getElementById('billboardText').textContent =
+        '"POWER SUSPENDED — SECTOR 4 — UNTIL ORDER IS RESTORED. REPAIR CREW & SENTINEL ESCORT EN ROUTE."';
+      playTone(180, 0.25, 'sawtooth', 110);
+    } else {
+      btn.textContent = '⚡ Grid Suspension: OFF';
+      btn.classList.remove('danger-active');
+      cycleBillboard();
+      playTone(620, 0.12, 'sine', 880);
+    }
+  }
+
+  // --- CIVIC FEED BULLETINS ---
+  const bulletins = [
+    { tag: 'CIVIC BULLETIN // 17-B', text: '"COMPLIANCE IS INFRASTRUCTURE. REPORT UNSEALED RELAY CABINETS TO YOUR SECTOR INTERFACE AGENT FOR IMMEDIATE CREDITING."' },
+    { tag: 'TRANSIT NOTICE // LINE 09', text: '"SCHEDULED VARIANCE ON LINE NINE IS WITHIN PERMITTED PARAMETERS. REMAIN AT DESIGNATED SHELTERS."' },
+    { tag: 'PUBLIC HEALTH // PILLBOX', text: '"LICENSED CLINIC AUXILIARIES DISTRIBUTE APPROVED RATIONS DAILY. UNSTAMPED MEDICAL SUPPLIES ARE SUBJECT TO RECLAMATION."' },
+    { tag: 'SECURITY ADVISORY // 04-C', text: '"UNREGISTERED INDIVIDUALS WHO CALL THEMSELVES RUNNERS DO NOT REPRESENT SECTOR RESIDENTS. REPORT SUSPICIOUS VEHICLES AT ANY KIOSK."' },
+    { tag: 'GRID CONTINUITY // EAST LS', text: '"HARDENED STREETLIGHT SECTORS ARE PROTECTED AGAINST UNAUTHORIZED SPLICING FOR 24 HOURS. THANK YOU FOR YOUR COOPERATION."' }
+  ];
+  let bIndex = 0;
+  function cycleBillboard() {
+    bIndex = (bIndex + 1) % bulletins.length;
+    document.getElementById('billboardTag').textContent = bulletins[bIndex].tag;
+    document.getElementById('billboardText').textContent = bulletins[bIndex].text;
+    playTone(740, 0.06, 'sine');
+  }
+
+  // --- INTERFACE AGENT INTERACTION ---
+  function interactAgent(action) {
+    const out = document.getElementById('agentOutput');
+    const visor = document.getElementById('agentVisorText');
+    if (action === 'permit') {
+      setLight('green', 'GREEN: CALM // PERMIT VERIFIED');
+      visor.textContent = 'PERMIT. VALIDATED.';
+      out.innerHTML = '[Optic shifts to a calm GREEN. Chest display updates instantly.]<br><br><strong>STATUS:</strong> WORK MANIFEST STAMPED. PROCEED TO ASSIGNED SECTOR. HAVE AN EFFICIENT ROTATION.';
+    } else if (action === 'mask') {
+      setLight('amber', 'AMBER: SCANNING // FACIAL OCCLUSION LOGGED');
+      visor.textContent = 'OCCLUSION. NOTED.';
+      out.innerHTML = '[Optic holds AMBER for 3.0 seconds. It cannot see your face, so it logs the style of your mask instead.]<br><br><strong>NOTICE:</strong> FACIAL COVERING RECORDED TO SECTOR LEDGER. REMOVE COVERING OR PROCEED UNDER OBSERVATION.';
+    } else if (action === 'fine') {
+      setLight('white', 'WHITE: BUSY // ADJUDICATING CITATION');
+      visor.textContent = 'ACCOUNT. DEBITED.';
+      out.innerHTML = '[Optic pulses WHITE as a small administrative deduction clears your file.]<br><br><strong>RECEIPT:</strong> CITATION 14-C RESOLVED. SECTOR STANDING RESTORED. THIS UNIT REQUIRES NO FURTHER INTERACTION.';
+    } else if (action === 'attack') {
+      triggerCallIn();
+      visor.textContent = 'ALERT. TRANSMITTED.';
+      out.innerHTML = '[The unit does not raise a weapon. Its optic double-flashes RED, transmitting your coordinates to nearby Sentinels as it calmly steps back.]<br><br><strong>WARNING:</strong> ASSAULT ON A CIVIC ORGAN RECORDED. PEACEKEEPING DISPATCHED.';
+    }
+  }
+
+  // --- TIMELINE SELECTION ---
+  function selectTimeline(idx, el) {
+    document.querySelectorAll('.timeline-node').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    playTone(500 + idx * 70, 0.07, 'triangle');
+  }
+
+  // --- CITIZEN APTITUDE & PLACEMENT ASSESSMENT (NO SPOILERS) ---
+  let foundCovertChip = false;
+  function renderOnboarding(stageIdx, outcome = null) {
+    const pips = document.getElementById('simSteps').children;
+    for (let i = 0; i < pips.length; i++) {
+      pips[i].classList.toggle('done', i <= stageIdx);
+    }
+    const locEl = document.getElementById('simLocation');
+    const txtEl = document.getElementById('simText');
+    const box = document.getElementById('simChoices');
+    box.innerHTML = '';
+
+    if (stageIdx === 0) {
+      locEl.textContent = 'FORM DIR-880A // QUESTION 01 OF 03: INFRASTRUCTURE ANOMALY';
+      txtEl.innerHTML =
+        'While walking to your morning shift, you notice a neighborhood streetlight relay cabinet standing ajar with a non-standard wire spliced into its optical feed: <span class="rabbit-glitch" onclick="unlockSimClue(this)">[ANOMALY: POCKET_THE_SPLICE_WIRE]</span>. What is your procedure?';
+      const btn1 = document.createElement('button');
+      btn1.className = 'choice-btn';
+      btn1.innerHTML = '<span>A. Flag the cabinet for an approved Grid Electrician and continue to work.</span><span>▸</span>';
+      btn1.onclick = () => { playTone(640, 0.07); renderOnboarding(1); };
+      const btn2 = document.createElement('button');
+      btn2.className = 'choice-btn';
+      btn2.innerHTML = '<span>B. Seal the cabinet door yourself and log a routine maintenance receipt.</span><span>▸</span>';
+      btn2.onclick = () => { playTone(640, 0.07); renderOnboarding(1); };
+      box.appendChild(btn1);
+      box.appendChild(btn2);
+    } else if (stageIdx === 1) {
+      locEl.textContent = 'FORM DIR-880A // QUESTION 02 OF 03: UNCLAIMED CARGO';
+      txtEl.innerHTML =
+        'Your transport manifest includes Container 77-B—a sealed crate with no sender signature and a faint hum coming from inside. A dockhand whispers that someone in Vespucci will pay cash for what’s inside: <span class="rabbit-glitch" onclick="unlockSimClue(this)">[SIGNAL: COPY_CURB_FREQUENCY]</span>.';
+      const btn1 = document.createElement('button');
+      btn1.className = 'choice-btn';
+      btn1.innerHTML = '<span>A. Deliver Container 77-B unopened to the Pillbox Hill loading bay as stamped.</span><span>▸</span>';
+      btn1.onclick = () => { playTone(640, 0.07); renderOnboarding(2); };
+      const btn2 = document.createElement('button');
+      btn2.className = 'choice-btn';
+      btn2.innerHTML = '<span>B. Request an Inspector Unit to scan the crate before signing the handover.</span><span>▸</span>';
+      btn2.onclick = () => { playTone(640, 0.07); renderOnboarding(2); };
+      box.appendChild(btn1);
+      box.appendChild(btn2);
+    } else if (stageIdx === 2) {
+      locEl.textContent = 'FORM DIR-880A // QUESTION 03 OF 03: FINAL CALIBRATION';
+      txtEl.innerHTML =
+        'Your intake evaluation is nearly complete. Confirm your commitment to Municipal Continuity to receive your vocational placement. ' +
+        (foundCovertChip
+          ? '<span style="color:var(--glitch-green)">Because you pocketed the anomalous signal trace, an unlisted override option is blinking on your screen.</span>'
+          : 'Or inspect the terminal casing where a green static flicker reads <span class="rabbit-glitch" onclick="unlockSimClue(this); renderOnboarding(2);">[ERR: OVERRIDE_INTAKE_TERMINAL]</span>.');
+      const btnComply = document.createElement('button');
+      btnComply.className = 'choice-btn';
+      btnComply.innerHTML = '<span>1. [SUBMIT FORM DIR-880A] Accept Stamped Civic Placement & Retainer Track</span><span>▸</span>';
+      btnComply.onclick = () => { playTone(680, 0.07); renderOnboarding(3, 'comply'); };
+      box.appendChild(btnComply);
+      if (foundCovertChip) {
+        const btnResist = document.createElement('button');
+        btnResist.className = 'choice-btn covert-choice';
+        btnResist.innerHTML = '<span>2. [SIGNAL OVERRIDE] Feed False Telemetry & Answer the Idling Car Outside</span><span>⚡</span>';
+        btnResist.onclick = () => {
+          triggerAnomaly('onboarding', btnResist);
+          renderOnboarding(3, 'resist');
+        };
+        box.appendChild(btnResist);
+      }
+    } else if (stageIdx === 3) {
+      if (outcome === 'comply') {
+        locEl.textContent = 'EVALUATION COMPLETE // CITIZEN PLACEMENT APPROVED';
+        txtEl.innerHTML =
+          'Your file is stamped <strong>COMPLIANT</strong>. You are cleared for immediate placement across all eight Municipal Vocations with full ration privileges and a starter contract waiting at Mission Row.<br><br><button class="cta-primary" onclick="openModal(\'comply\')">Report for Intake (Join Server) ▸</button>';
+        document.getElementById('simConsequenceTitle').textContent = 'Recommended Track: Grid & Logistics Continuity';
+        document.getElementById('simConsequenceDesc').textContent =
+          'You keep the streetlights burning and the clinics stocked. Complete three shifts to lock in your permanent retainer salary.';
+        document.getElementById('statStanding').textContent = 'COMPLIANT (115)';
+        document.getElementById('statTrust').textContent = 'IGNORED';
+        document.getElementById('statGrid').textContent = 'APPROVED CIVIC VOCATION';
+        document.getElementById('statGrid').style.color = 'var(--light-green)';
+      } else {
+        locEl.textContent = 'TERMINAL SPOOFED // BURNER PHONE RINGING';
+        txtEl.innerHTML =
+          'To the Directorate’s ledger, you look like another obedient citizen. But thirty seconds after you step onto the sidewalk, a burner phone vibrates in your pocket—an engine is idling 40 meters down the curb.<br><br><button class="cta-primary cta-resist" onclick="openModal(\'resist\')">Step Toward the Curb (Join Server) ⚡</button>';
+        document.getElementById('simConsequenceTitle').textContent = 'Recommended Track: Double Life / Underground Runner';
+        document.getElementById('simConsequenceDesc').textContent =
+          'Work a legal day shift for the cover, then slip into a blind alley at night to run convoys, splice relays, and build for the cells.';
+        document.getElementById('statStanding').textContent = 'SPOOFED (100)';
+        document.getElementById('statTrust').textContent = 'ENGINE IDLING 40m AWAY';
+        document.getElementById('statGrid').textContent = 'UNLISTED CELL RUNNER';
+        document.getElementById('statGrid').style.color = 'var(--resist-accent)';
+      }
+    }
+  }
+  function unlockSimClue(el) {
+    foundCovertChip = true;
+    triggerAnomaly('onboarding', el);
+    document.getElementById('statTrust').textContent = 'SIGNAL DETECTED (CURB)';
+    document.getElementById('statTrust').style.color = 'var(--glitch-green)';
+  }
+  function resetOnboarding() {
+    foundCovertChip = false;
+    document.getElementById('statStanding').textContent = 'CALIBRATING (100)';
+    document.getElementById('statTrust').textContent = 'NO SIGNAL';
+    document.getElementById('statTrust').style.color = '';
+    document.getElementById('statGrid').textContent = 'PENDING EVALUATION';
+    document.getElementById('statGrid').style.color = 'var(--light-amber)';
+    renderOnboarding(0);
+    playTone(520, 0.08, 'sine');
+  }
+
+  // --- COMPLY (8 VOCATIONS) & HIDDEN RESIST (5 ROLES) ---
+  const complyJobs = [
+    { code: 'VOCATION 01', title: 'Freight Courier', hq: 'Port of LS Freight Terminal', voice: '"Manifest 77-B — a sealed container nobody signed for. Deliver to Pillbox loading bay."', pay: 'Cash + Rations + Standing', hasGlitch: true },
+    { code: 'VOCATION 02', title: 'Sanitation Detail', hq: 'South LS Municipal Depot', voice: '"Route Nine, After the Rain — three days of skipped collection. Clear the curb and scrub rebel tags."', pay: 'Restores Neighborhood Order' },
+    { code: 'VOCATION 03', title: 'Transit Operator', hq: 'Downtown Transit Hub', voice: '"Line Nine, First Rotation — a dawn bus route through quiet checkpoints. Maintain exact headway."', pay: 'Steady Retainer Track' },
+    { code: 'VOCATION 04', title: 'Licensed Mechanic', hq: 'Authorized Service Bays', voice: '"Courtesy Call, Vinewood — a patrol cruiser that failed optical inspection and vanished."', pay: 'Sealed Replacement Parts' },
+    { code: 'VOCATION 05', title: 'Grid Electrician', hq: 'East LS Power Station', voice: '"Grid Relay Work — repair spliced cabinets and lock sector streetlights against tampering for 24 hours."', pay: '24h Sector Grid Lock' },
+    { code: 'VOCATION 06', title: 'Clinic Auxiliary', hq: 'Pillbox Hill Medical Center', voice: '"Clinic Supply Runs — medical care stays human. Respond to trauma calls across all sectors."', pay: 'Protected Medical Transit' },
+    { code: 'VOCATION 07', title: 'Information Services', hq: 'Weazel Broadcast Center', voice: '"Live Feed: Sector Nine — file approved civic reports, or document what happens when a block goes dark."', pay: 'Broadcast & Press Access' },
+    { code: 'VOCATION 08', title: 'Vehicle Reclamation', hq: 'La Mesa Impound Yard', voice: '"Impound Order 14-C — clear burned-out hulls and unregistered getaway cars from the curb."', pay: 'Clears Street Hazards' }
+  ];
+  const resistClasses = [
+    { code: 'CELL ROLE // HEAVY', title: 'The Soldier', hq: 'Armored Convoy Ambush & Defense', voice: 'Leads the breach when your crew hits hourly Directorate supply convoys and holds the door when a strike column rolls into the block.', pay: 'Heavy Ordnance & Armor' },
+    { code: 'CELL ROLE // RIGGING', title: 'The Engineer', hq: 'Safehouse Retrofits & Custom Rigs', voice: 'Turns ordinary backrooms into Faraday-shielded dens that cameras cannot pierce, and welds custom armor onto getaway vehicles.', pay: 'Boltholes & Vehicle Mods' },
+    { code: 'CELL ROLE // SIGNAL', title: 'The Netrunner', hq: 'Grid Splicing & Vault Optics', voice: 'Blinds street cameras, triggers neighborhood blackouts, and folds the security eyes inside high-security bank vaults.', pay: 'Blackouts & Decrypted Payloads' },
+    { code: 'CELL ROLE // LAB', title: 'The Chemist', hq: 'Underground Synthesis & Demolition', voice: 'Refines raw precursors into unlicensed trauma kits for downed runners and shapes thermite charges for hardened relay locks.', pay: 'Breaching Charges & Stims' },
+    { code: 'CELL ROLE // SALVAGE', title: 'The Ripper', hq: 'Back-Alley Cyberware & Borg Strip', voice: 'Harvests optics and actuators from downed Directorate Sentinels and installs black-market chrome the clinics won’t touch.', pay: 'Harvested Borg Tech' }
+  ];
+
+  function populateCareers() {
+    const complyBox = document.getElementById('complyCardsContainer');
+    complyJobs.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'job-card';
+      const glitchHtml = item.hasGlitch
+        ? `<div style="margin-top:0.45rem;"><span class="rabbit-glitch" onclick="triggerAnomaly('careers', this)">[PRY OPEN MANIFEST 77-B // 5 UNDERGROUND ROLES]</span></div>`
+        : '';
+      card.innerHTML = `
+        <div>
+          <div class="job-header"><span class="job-code">${item.code}</span></div>
+          <div class="job-title">${item.title}</div>
+          <div class="job-hq">${item.hq}</div>
+          <div class="job-voice">${item.voice}${glitchHtml}</div>
+        </div>
+        <div class="job-meta-foot">
+          <span>BENEFIT:</span>
+          <strong style="color:var(--text-primary)">${item.pay}</strong>
+        </div>
+      `;
+      complyBox.appendChild(card);
+    });
+    const resistBox = document.getElementById('resistCardsContainer');
+    resistClasses.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'job-card';
+      card.style.borderColor = 'rgba(249, 115, 22, 0.35)';
+      card.innerHTML = `
+        <div>
+          <div class="job-header"><span class="job-code resist-code">${item.code}</span></div>
+          <div class="job-title">${item.title}</div>
+          <div class="job-hq">${item.hq}</div>
+          <div class="job-voice resist-voice">${item.voice}</div>
+        </div>
+        <div class="job-meta-foot">
+          <span>CREW SPECIALTY:</span>
+          <strong style="color:var(--resist-accent)">${item.pay}</strong>
+        </div>
+      `;
+      resistBox.appendChild(card);
+    });
+  }
+
+  // --- INTERACTIVE THREE-PART CITY MAP ---
+  const zoneData = {
+    lit: {
+      tag: 'SECTOR TELEMETRY // ADMINISTERED',
+      badge: 'PEACEKEEPING: FULL (T1–T5)',
+      title: 'The Lit Half (Administered Ground)',
+      desc: 'Downtown, Legion Square, Pillbox Hill, Mission Row, Vinewood, and Rockford Hills. Clean streets, stocked clinics, optical checkpoints, and unblinking patrols. Step out of line under a lens here and all five tiers of the peacekeeping force will answer.'
+    },
+    dark: {
+      tag: 'SECTOR TELEMETRY // DEFERRED MAINTENANCE',
+      badge: 'PEACEKEEPING: MINIMAL',
+      title: 'The Dark Half (Cypress, La Mesa, Vespucci)',
+      desc: 'Official status: Deferred Maintenance. Dead cameras, sealed booths, and flickering billboards. The Directorate only enters these blocks in timed, five-minute armored raids. (Tap the green CURBSIDE_SKIM_SIGNAL on the map to see who really runs these streets.)'
+    },
+    county: {
+      tag: 'SECTOR TELEMETRY // UNCLAIMED VALLEY',
+      badge: 'DIRECTORATE PRESENCE: ZERO',
+      title: 'The County (The Community Watch)',
+      desc: 'Sandy Shores, Paleto, Grapeseed, and Chiliad. No Directorate cameras or Sentinels exist out here—which is why the valley still has power during city blackouts. Four local Watch militias police their own roads with shotguns and welded trucks.'
+    }
+  };
+  function selectZone(key) {
+    document.querySelectorAll('.map-poly').forEach(p => p.classList.remove('active'));
+    document.getElementById('zone-' + key).classList.add('active');
+    const d = zoneData[key];
+    document.getElementById('zoneTypeTag').textContent = d.tag;
+    document.getElementById('zonePresenceBadge').textContent = d.badge;
+    document.getElementById('zoneTitle').textContent = d.title;
+    document.getElementById('zoneDesc').textContent = d.desc;
+    playTone(540, 0.07, 'sine');
+  }
+  const condDescriptions = [
+    'PRODUCTIVE: Streetlights steady. Clinics stocked. Civic billboards cycling routine procedure notices.',
+    'IMPACTED: Minor relay flicker. Longer queues at ration lines and frequent permit checks at transit hubs.',
+    'DAMAGED: Sporadic streetlight outages, tagged walls awaiting Sanitation cleanup, and overhead Kite drone sweeps.',
+    'DANGEROUS: Burned-out vehicles on curbs. Checkpoints sealed; Sentinels patrol in pairs with Amber scanning optics active.',
+    'ABANDONED: Power grid dark and cameras dead—high-risk territory for underground crews and high-pay reclamation teams.'
+  ];
+  function setCondition(idx, el) {
+    document.querySelectorAll('.cond-step').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('conditionReadout').textContent = condDescriptions[idx];
+    playTone(480 - idx * 45, 0.07, 'triangle');
+  }
+  function mutateRelay(state) {
+    const badge = document.getElementById('relayStateBadge');
+    const txt = document.getElementById('relayStateText');
+    if (state === 'hacked') {
+      badge.textContent = 'STATE: SPLICED (CAMERAS BLIND)';
+      badge.style.color = 'var(--resist-accent)';
+      txt.textContent = 'A runner spliced this relay: every camera on the block is now blind, and a paid repair contract just pinged the nearest Grid Electrician.';
+    } else if (state === 'normal') {
+      badge.textContent = 'STATE: NORMAL (RESTORED)';
+      badge.style.color = 'var(--light-green)';
+      txt.textContent = 'A Grid Electrician repaired the splice for cash and rations—and recovered a timestamped forensic lead on the runner who cut the wire.';
+    } else {
+      badge.textContent = 'STATE: HARDENED (24H LOCK)';
+      badge.style.color = 'var(--comply-accent)';
+      txt.textContent = 'Hardened by an Electrician for 24 hours. Underground crews will need a Chemist’s breaching charge to crack this cabinet open.';
+    }
+    playTone(710, 0.08, 'sine');
+  }
+
+  // --- STREET PARANOIA & WITNESS SIMULATOR (100% IN-UNIVERSE) ---
+  function runRoeSim() {
+    const zone = document.getElementById('roeZone').value;
+    const mask = document.getElementById('roeMask').value;
+    const witness = document.getElementById('roeWitness').value;
+    const box = document.getElementById('roeOutputBox');
+
+    if (witness === 'none') {
+      box.innerHTML = `
+        <div class="section-num" style="color:var(--light-green)">OUTCOME // CLEAN GETAWAY</div>
+        <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:0.4rem 0;">If No Lens Saw It, It Never Happened</h3>
+        <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.55; margin-bottom:1rem;">
+          The Directorate isn't psychic. Because you acted inside a blackout, a blind alley, or a Faraday-shielded room with zero witnesses, no sirens chirp and your file stays spotless.
+        </p>
+        <div style="font-family:var(--font-mono); font-size:0.75rem; background:var(--bg-panel-alt); padding:0.75rem; border-left:3px solid var(--light-green);">
+          OPTICAL_TRACE: NONE // DISPATCH: SILENT // WARRANT_LEDGER: CLEAN
+        </div>
+      `;
+      return;
+    }
+
+    let responder = '';
+    let attribution = '';
+    if (zone === 'lit') {
+      responder = '<strong>Immediate Street Response:</strong> Streetlights shift to hostile RED, unarmed clerks clear the sidewalk, and Sentinels and Pursuit Interceptors converge on the block.';
+    } else if (zone === 'dark') {
+      responder = '<strong>Delayed Strike Building:</strong> No patrol cars are stationed here to chase you right now—unless a rival Cell owns this block and sends their own lookouts. However, the witness report is added to the Directorate’s dossier, building toward a 5-minute armored raid on this neighborhood.';
+    } else {
+      responder = '<strong>Rural Watch Response:</strong> No machines answer out here, but the neighbors do. Expect locals with shotguns at first—and if you keep pushing, welded wasteland trucks that will hunt you all the way to the valley border.';
+    }
+
+    if (mask === 'unmasked') {
+      attribution = '<strong>Your Real Name Is on the Ledger:</strong> Your bare face was captured. Expect a formal summons on your terminal at the midnight audit and a warrant attached to your citizen ID.';
+    } else if (mask === 'fresh_mask') {
+      attribution = '<strong>Identity Protected:</strong> Units will still respond to the scene, but they don’t know who is behind the mask. Ditch the mask in a dumpster after the chase and the trail goes cold.';
+    } else {
+      attribution = '<strong>Burned Crew Uniform Spotted:</strong> The lenses recognize your crew’s signature mask from past firefights! The Directorate skips routine warnings and dispatches heavy units immediately. Time to visit The Deacon for a new look.';
+    }
+
+    box.innerHTML = `
+      <div class="section-num" style="color:var(--light-amber)">OUTCOME // INCIDENT WITNESSED</div>
+      <h3 style="font-family:var(--font-display); font-size:1.25rem; margin:0.4rem 0;">The Lenses Have a Trace</h3>
+      <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55; margin-bottom:0.75rem;">${responder}</p>
+      <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55; margin-bottom:0.85rem;">${attribution}</p>
+      <div style="font-family:var(--font-mono); font-size:0.74rem; background:var(--bg-panel-alt); padding:0.75rem; border-left:3px solid var(--light-amber);">
+        EYES_ON_SCENE: ${witness.toUpperCase()} // IDENTITY_TRACE: ${mask.toUpperCase()}
+      </div>
+    `;
+    playTone(580, 0.06, 'sine');
+  }
+
+  // Initialize on load
+  window.addEventListener('DOMContentLoaded', () => {
+    renderOnboarding(0);
+    populateCareers();
+    runRoeSim();
+  });
+</script>
+</body>
+</html>
